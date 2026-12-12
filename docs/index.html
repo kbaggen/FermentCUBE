@@ -84,6 +84,7 @@
   ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
   ol.steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
   ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: #111; font-weight: 800; display: grid; place-items: center; }
+  .ver { margin:6px 0 0; color: var(--muted); font-size: .85rem; }
   .note { border-left: 4px solid var(--yellow); background: var(--soft); padding: 12px 16px; border-radius: 0 10px 10px 0; color: var(--muted); font-size: .95rem; }
 
   .phone { width: 300px; max-width: 100%; height: 560px; margin: 0 auto; border: 10px solid #111; border-radius: 36px; overflow: hidden; background: #000; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
@@ -384,6 +385,7 @@
         <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
         <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD) and the sound version (S3 Lite).</p>
         <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
+        <p class="ver">Version 1.0</p>
         <details>
           <summary>Default pins: AtomS3 / AtomS3 Lite</summary>
           <a href="img/pins-atoms3.png" target="_blank" rel="noopener"><img src="img/pins-atoms3.png" alt="Default pins for the AtomS3 and AtomS3 Lite" loading="lazy"></a>
@@ -397,6 +399,7 @@
         <details>
           <summary>ESP32-S3 DevKitC-1</summary>
           <esp-web-install-button manifest="manifest-s3devkit.json"></esp-web-install-button>
+        <p class="ver">Version 1.0 &middot; built 12 Dec 2026, 20:06</p>
           <a href="img/pinout-s3devkit.png" target="_blank" rel="noopener"><img src="img/pinout-s3devkit.png" alt="Pinout diagram for the ESP32-S3 DevKitC-1 with sound sensor, pressure sensor, temperature probe and MPU6050" loading="lazy"></a>
           <ul>
             <li><b>Sound sensor:</b> OUT to G5, GND to G4, 3V3 to G6.</li>
@@ -409,12 +412,14 @@
         <details>
           <summary>ESP32 DevKit V1</summary>
           <esp-web-install-button manifest="manifest-devkit.json"></esp-web-install-button>
+        <p class="ver">Version 1.0 &middot; built 12 Dec 2026, 19:19</p>
           <a href="devkit-pinout.png" target="_blank" rel="noopener"><img src="devkit-pinout.png" alt="Pinout diagram for the ESP32 DevKit V1 with sound sensor, pressure sensor, temperature probe and MPU6050" loading="lazy"></a>
           <p class="note" style="margin-top:10px">The pressure reading is unstable on the classic ESP32. The picture lists what helps.</p>
         </details>
         <details>
           <summary>Wemos D1 Mini (ESP8266)</summary>
           <esp-web-install-button manifest="manifest-d1mini.json"></esp-web-install-button>
+        <p class="ver">Version 1.0</p>
           <a href="d1mini-wiring.png" target="_blank" rel="noopener"><img src="d1mini-wiring.png" alt="Wiring diagram for the Wemos D1 Mini with an MPU6050 gyro and a DS18B20 temperature probe" loading="lazy"></a>
           <ul>
             <li><b>MPU6050:</b> SDA to D3, SCL to D4, GND to G, VCC to 5V.</li>
