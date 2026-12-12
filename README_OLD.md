@@ -54,7 +54,7 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 | M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) or sound |
 | ??? M5Stack Sticks S3 based ???| ESP32-S3 | yes | vibration (gyro) or sound |
 
-Other builds is stored in "Releases", but they should be seen as legacy and/or unsupported inn the longer run. Currently a Wemos D1 Mini (only for vibration bubbling rate and no eHydrometer support as of no Bluetooth), ESP23 Devkit V1, and a version for "M5stack ESP32 LITE (2020) and Matrix" is stored.
+Other builds is stored in "Releases", but they should be seen as legacy and/or unsupported inn the longer run. Currently a Wemos D1 Mini (only for vibration bubbling rate and no eHydrometer support as of no Bluetooth) and an ESP32 Devkit V1 is stored.
 
 > The M5stack Sticks is assumed to work as they also ESP32-S3 chip, but will need a custom pin mapping different till below. 
 
