@@ -34,7 +34,7 @@ It can log:
 | M5Stack ATOM S3 Lite | ESP32-S3 | none | sound |
 | M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) or sound |
 
-Older builds (Wemos D1 Mini, ESP32 DevKit V1, M5Stack ATOM Lite 2020 and Matrix) can also be installed from the homepage, as legacy.
+Older builds (Wemos D1 Mini and ESP32 DevKit V1) can also be installed from the homepage, as legacy.
 
 ## Documentation
 
