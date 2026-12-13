@@ -4,7 +4,7 @@
 
 ### 👉 Homepage, full guide and web installer: **[kbaggen.github.io/FermentCUBE](https://kbaggen.github.io/FermentCUBE/)**
 
-<a href="https://www.youtube.com/watch?v=LsqLch-mrKY"><img src="fermentcube-vibration1.gif" width="360" align="left" alt="FermentCUBE – watch the video on YouTube"></a>
+<a href="https://www.youtube.com/watch?v=BdpOfiIyhpo"><img src="fermentcube-vibration1.gif" width="360" align="left" alt="FermentCUBE – watch the video on YouTube"></a>
 
 **FermentCUBE** is a fermentation activity logger (bubbling rate) that integrates fully with Brewfather. It sends eHydrometer gravity and temperature, bubbles per minute and pressure to Brewfather (Custom Stream).
 
