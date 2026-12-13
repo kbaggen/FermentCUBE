@@ -180,7 +180,7 @@
     <h2>One small cube, your whole fermentation in Brewfather</h2>
     <p class="sub">FermentCUBE sends everything to Brewfather as a Custom Stream, so it shows up next to your recipe and batch.</p>
     <div class="grid g3">
-      <div class="card"><div class="icon">🫧</div><h3>Bubbles per minute</h3><p>Counts the airlock activity by vibration with the built-in IMU of the AtomS3R. A <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">sound sensor version</a> is also possible.</p></div>
+      <div class="card"><div class="icon">🫧</div><h3>Bubbles per minute</h3><p>Counts the airlock activity by vibration with the built-in IMU of the AtomS3R. A <a href="sound.html">sound sensor version</a> is also possible.</p></div>
       <div class="card"><div class="icon">📈</div><h3>Gravity and temperature</h3><p>Picks up a <b>TILT</b> hydrometer or a <b>RAPT Pill</b> over Bluetooth, or an <b>iSPINDEL</b> over WiFi, and forwards the readings.</p></div>
       <div class="card"><div class="icon">🌡️</div><h3>Wort temperature</h3><p>Reads a waterproof DS18B20 probe, for an exact temperature even without a hydrometer.</p></div>
       <div class="card"><div class="icon">⏱️</div><h3>Pressure</h3><p>Logs the pressure during fermentation with an analog 0.5–4.5 V pressure sensor. <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">More on the wiki</a>.</p></div>
@@ -280,8 +280,8 @@
       <div class="card">
         <h3>Prefer sound? <span class="tag">optional</span></h3>
         <p>FermentCUBE can also count bubbles by sound, with a small LM393 microphone sensor on an ATOM S3 Lite or an ESP32-S3 DevKitC-1. The same firmware runs both versions.</p>
-        <p>Parts, pins, settings, tuning tips and the 3D-printed sound box are on the wiki.</p>
-        <p><a class="btn line" href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">Sound sensor version on the wiki</a></p>
+        <p>Parts, pins, settings, tuning tips and the 3D-printed sound box are on their own page.</p>
+        <p><a class="btn line" href="sound.html">Sound sensor version</a></p>
       </div>
     </div>
 
@@ -303,7 +303,7 @@
           <tr><td>M5Stack Sticks (S3 based)</td><td>ESP32-S3</td><td>yes</td><td>expected to work, needs its own pin mapping</td></tr>
         </table></div>
         <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini and ESP32 DevKit V1) can still be installed from the <a href="#install">Install</a> section, but are legacy and not supported in the longer run.</p>
-        <p class="note" style="margin-top:10px">The optional sound version (ATOM S3 Lite) is on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">wiki</a>.</p>
+        <p class="note" style="margin-top:10px">The optional sound version (ATOM S3 Lite) has <a href="sound.html">its own page</a>.</p>
       </div>
     </div>
 
@@ -324,7 +324,7 @@
       <ul>
         <li><b>Pressure sensor:</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 35 PSI with a 55 PSI sensor.</li>
         <li><b>Temperature probe:</b> use the shield version, which has the 4.7 kΩ resistor between data and 3V3 on its adapter board. With a bare probe, add that resistor yourself. The extra GND and 3V3 pins power the probe from the pins next to its data pin.</li>
-        <li><b>Sound sensor:</b> the pins for the optional sound version are on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">wiki</a>.</li>
+        <li><b>Sound sensor:</b> the pins for the optional sound version are on <a href="sound.html">the sound version page</a>.</li>
       </ul>
     </details>
   </div>
@@ -334,7 +334,7 @@
   <div class="wrap">
     <div class="kicker">3D-printed boxes</div>
     <h2>Print a box for your logger</h2>
-    <p class="sub">Two vibration boxes: one for the ATOM S3R LCD, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides. The sound box for the optional sound version is on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">wiki</a>.</p>
+    <p class="sub">Two vibration boxes: one for the ATOM S3R LCD, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides. The sound box for the optional sound version has <a href="sound.html">its own page</a>.</p>
     <div class="grid g2">
       <div class="card">
         <div class="swap shot" style="margin-bottom:14px">
@@ -391,7 +391,7 @@
     <div class="grid g2" style="align-items:start">
       <div class="card">
         <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
-        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD). The same firmware runs the optional <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">sound version</a> on the S3 Lite.</p>
+        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD). The same firmware runs the optional <a href="sound.html">sound version</a> on the S3 Lite.</p>
         <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
         <p class="ver">Version 1.0 &middot; built 12 Dec 2026, 23:40</p>
         <details>
@@ -486,7 +486,7 @@
         <summary>All settings explained</summary>
         <div class="tablewrap" style="margin-top:12px"><table>
           <tr><th>Section</th><th>What you set</th></tr>
-          <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor (<a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">sound version</a>), 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
+          <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor (<a href="sound.html">sound version</a>), 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
           <tr><td><b>Brewfather</b></td><td>The Custom Stream link, and your credentials (user ID and API key with <code>batches.read</code>) for the set temperature.</td></tr>
           <tr><td><b>eHydrometer</b></td><td>0 = logger alone. TILT colour (1–8), RAPT Pill MAC address (or 100), or iSPINDEL chip ID. A polynomial corrects the gravity, e.g. <code>1*sg+0.003</code>.</td></tr>
           <tr><td><b>Pressure sensor</b></td><td>Baseline volt (at zero pressure) and PSI factor, for a 55 PSI sensor.</td></tr>
