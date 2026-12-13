@@ -55,3 +55,11 @@ Everything else lives on the homepage:
 * `docs/` – the homepage (GitHub Pages) and the web installer (`manifest-*.json`, `firmware/`)
 * `docs/sound.html` – the sound sensor version page
 * `docs/stl/` – the 3D-printable boxes (STL and OpenSCAD)
+
+## Licence
+
+* **Firmware and installers:** free for private, non-commercial use. Closed source. Not to be sold or redistributed in modified form.
+* **Homepage, documentation and 3D models (STL and OpenSCAD):** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): share and adapt with credit, not for commercial use.
+* **No warranty:** use at your own risk.
+
+See [LICENSE.md](LICENSE.md) for the full terms, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the open-source libraries in the firmware.
