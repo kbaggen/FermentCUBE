@@ -56,6 +56,10 @@ Everything else lives on the homepage:
 * `docs/sound.html` – the sound sensor version page
 * `docs/stl/` – the 3D-printable boxes (STL and OpenSCAD)
 
+## Support
+
+FermentCUBE is free. If it helps your brewing, you can [buy me a coffee or a beer](https://www.buymeacoffee.com/kbaggen), star the project, or see more ways to help on the [support page](https://kbaggen.github.io/FermentCUBE/support.html).
+
 ## Licence
 
 * **Firmware and installers:** free for private, non-commercial use. Closed source. Not to be sold or redistributed in modified form.

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support FermentCUBE</title>
+<meta name="description" content="Support FermentCUBE: buy the developer a coffee or a beer, star the project, share it or help with feedback.">
+<meta property="og:title" content="Support FermentCUBE">
+<meta property="og:description" content="From bubbles to Brewfather: a fermentation logger and temperature controller on M5Stack ATOM boards.">
+<meta property="og:image" content="https://kbaggen.github.io/FermentCUBE/img/fermentcube-logo.png">
+<link rel="icon" href="img/fermentcube-logo.png">
+<style>
+  :root {
+    --yellow: #F5B800; --ink: #13201C; --text: #1f2a27; --muted: #5d6b66; --bg: #ffffff; --soft: #f5f6f4;
+    --line: #e2e6e3; --card: #ffffff; --link: #0f6b5c; --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #e9ecea; --muted: #a3aea9; --bg: #121715; --soft: #1a201e; --line: #2c3532; --card: #1a201e; --link: #7fd3c2; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--link); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  code { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .9em; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 10; background: #0b0f0e; color: #fff; border-bottom: 3px solid var(--yellow); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+  .bar .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: -.01em; }
+  .bar .brand img { height: 39px; width: auto; }
+  .bar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .bar nav a { color: #e8ece9; text-decoration: none; font-size: .9rem; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+  .bar nav a:hover { background: #1f2826; }
+  .bar nav a.gh { background: var(--yellow); color: #111; font-weight: 700; }
+
+  /* hero */
+  .hero { background: #0b0f0e; color: #fff; padding: 56px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+  .hero h1 { margin: 10px 0 12px; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--yellow); }
+  .hero p.lead { color: #c9d1ce; font-size: 1.12rem; margin: 0 0 26px; }
+  .hero .logo { width: min(420px, 100%); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--yellow); }
+  .btn.primary { background: var(--yellow); color: #111; }
+  .btn.ghost { color: #fff; }
+  .hero .media { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #000; }
+  .hero .media .play { position: absolute; right: 12px; bottom: 12px; background: var(--yellow); color: #111; font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
+  .hero small { display: block; color: #8d9894; margin-top: 18px; font-size: .85rem; }
+
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section.alt { background: var(--soft); }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 8px; letter-spacing: -.015em; }
+  h2 + .sub { color: var(--muted); margin: 0 0 32px; max-width: 720px; }
+  h3 { margin: 0 0 6px; font-size: 1.12rem; }
+  .kicker { color: var(--yellow); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
+
+  .grid { display: grid; gap: 18px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card p { margin: 0; color: var(--muted); }
+  .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--yellow); color: #111; display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 12px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .swap { position: relative; aspect-ratio: 5 / 4; background: #f8f8f8; }
+  .swap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: swapfade 10s ease-in-out infinite; }
+  .swap img + img { animation-delay: -5s; }
+  @keyframes swapfade { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .swap img { animation: none; } .swap img + img { display: none; } }
+  .shot { border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: #fff; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 26px; }
+  .flow .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+  .flow .arr { color: var(--yellow); font-weight: 900; font-size: 1.3rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--card); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: #111; font-weight: 800; display: grid; place-items: center; }
+  .ver { margin:6px 0 0; color: var(--muted); font-size: .85rem; }
+  .note { border-left: 4px solid var(--yellow); background: var(--soft); padding: 12px 16px; border-radius: 0 10px 10px 0; color: var(--muted); font-size: .95rem; }
+
+  .phone { width: 300px; max-width: 100%; height: 560px; margin: 0 auto; border: 10px solid #111; border-radius: 36px; overflow: hidden; background: #000; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+  .phone .scroll { height: 100%; overflow-y: auto; scrollbar-width: none; }
+  .phone .scroll::-webkit-scrollbar { display: none; }
+  .phone img { width: 100%; }
+  .phone-cap { text-align: center; color: var(--muted); font-size: .88rem; margin-top: 10px; }
+
+  .boards .card video { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; border-radius: 6px; background: #1a1a1a; }
+  .boards .card img { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: middle; }
+  .tag.y { background: var(--yellow); color: #111; border-color: var(--yellow); }
+
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--card); margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+  details img { margin-top: 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  esp-web-install-button { display: inline-block; margin-top: 12px; }
+  .dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .dl .btn { padding: 8px 14px; font-size: .88rem; }
+  .btn.line { color: var(--text); background: transparent; }
+
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
+  .video iframe, .video a.poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video a.poster { display: grid; place-items: center; background: #000 center / contain no-repeat; }
+  .video a.poster span { background: var(--yellow); color: #111; font-weight: 800; padding: 14px 22px; border-radius: 999px; }
+
+  footer { background: #0b0f0e; color: #c9d1ce; padding: 44px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  footer a { color: var(--yellow); }
+  footer img.logo { height: 44px; width: auto; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .split, .g2 { grid-template-columns: 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr; }
+    .bar nav a:not(.gh) { display: none; }
+  }
+  @media (max-width: 560px) { .g3 { grid-template-columns: 1fr; } }
+
+  .zoomable { all: unset; display: block; position: relative; cursor: zoom-in; border-radius: var(--radius); }
+  .zoomable:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; }
+  .zoomhint { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.65); color: #fff; font-size: 13px; padding: 4px 10px; border-radius: 999px; pointer-events: none; opacity: .85; transition: opacity .2s; }
+  .zoomable:hover .zoomhint { opacity: 1; }
+  .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 3vmin; cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox video { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; cursor: default; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .lb-close { position: absolute; top: 12px; right: 16px; background: none; border: 0; color: #fff; font-size: 38px; line-height: 1; cursor: pointer; }
+  details.warn { border: 1px solid var(--yellow); border-left-width: 4px; background: var(--soft); margin: 12px 0 0; padding: 10px 14px; font-size: .95rem; }
+  details.warn summary { color: var(--text); }
+  details.warn p { margin: 8px 0 2px; color: var(--muted); }
+</style>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/fermentcube-nav.png" alt="FermentCUBE"></a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="#donate">Donate</a>
+      <a href="#other">Other ways</a>
+      <a href="#supporters">Supporters</a>
+      <a class="gh" href="https://github.com/kbaggen/FermentCUBE">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top">
+  <div class="wrap">
+    <div class="kicker">Support</div>
+    <h2>Support FermentCUBE</h2>
+    <p class="sub">FermentCUBE is free to use, and made in my spare time between brew days. If it helps your fermentation, you can say thanks with a coffee or a beer. It keeps the project going: new boards, new sensors, test prints and firmware updates.</p>
+  </div>
+</section>
+
+<section id="donate" class="alt">
+  <div class="wrap">
+    <div class="kicker">Donate</div>
+    <h2>Buy me a coffee or a beer</h2>
+    <div class="grid g2" style="align-items:stretch">
+      <div class="card">
+        <div class="icon">☕</div>
+        <h3>A coffee</h3>
+        <p>A small thank you, for the late evenings with the firmware.</p>
+        <p style="margin-top:16px"><a href="https://www.buymeacoffee.com/kbaggen"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=kbaggen&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="52"></a></p>
+      </div>
+      <div class="card">
+        <div class="icon">🍺</div>
+        <h3>A beer</h3>
+        <p>A brewer's thank you. Cheers, and may your airlock keep bubbling.</p>
+        <p style="margin-top:16px"><a href="https://www.buymeacoffee.com/kbaggen"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20Beer!&emoji=%F0%9F%8D%BA&slug=kbaggen&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a Beer!" height="52"></a></p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:20px">Payments go through <a href="https://www.buymeacoffee.com/kbaggen">Buy Me a Coffee</a>, by card or PayPal, and you choose the amount. You can also become a monthly supporter there. Donations are voluntary gifts: they don't buy a licence, support or warranty.</p>
+  </div>
+</section>
+
+<section id="other">
+  <div class="wrap">
+    <div class="kicker">Other ways</div>
+    <h2>Help without paying</h2>
+    <div class="grid g3">
+      <div class="card"><div class="icon">⭐</div><h3>Star the project</h3><p>A star on <a href="https://github.com/kbaggen/FermentCUBE">GitHub</a> helps other brewers find FermentCUBE.</p></div>
+      <div class="card"><div class="icon">📣</div><h3>Share it</h3><p>Tell your homebrew club, forum or Facebook group, or share the <a href="https://www.youtube.com/watch?v=G6xbQDmFyWk">YouTube video</a>.</p></div>
+      <div class="card"><div class="icon">🐞</div><h3>Report a problem</h3><p>Found a bug, or have an idea? Open an <a href="https://github.com/kbaggen/FermentCUBE/issues">issue on GitHub</a>.</p></div>
+      <div class="card"><div class="icon">📷</div><h3>Show your build</h3><p>Send a photo of your logger or your Brewfather chart, so others can see it in use.</p></div>
+      <div class="card"><div class="icon">🖨️</div><h3>Test a box</h3><p>Printed one of the <a href="./#boxes">boxes</a>, especially an untested one? Tell me how it fits on your board and airlock.</p></div>
+      <div class="card"><div class="icon">🧪</div><h3>Try new boards</h3><p>Got it running on another ESP32-S3 board or sensor? Share the pins, and it can go on the homepage.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="supporters" class="alt">
+  <div class="wrap">
+    <div class="kicker">Thank you</div>
+    <h2>Supporters</h2>
+    <p class="sub">A big thank you to everyone who has supported FermentCUBE with a coffee, a beer, a bug report or a good idea.</p>
+    <p class="note">Want your name here? Mention it in your message on Buy Me a Coffee, and it will be added to this list.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/fermentcube-logo.png" alt="FermentCUBE">
+      <p style="margin:10px 0 0">From bubbles to Brewfather.</p>
+    </div>
+    <div>
+      <a href="https://github.com/kbaggen/FermentCUBE">GitHub</a> ·
+      <a href="https://github.com/kbaggen/FermentCUBE/wiki">Wiki</a> ·
+      <a href="https://www.youtube.com/watch?v=G6xbQDmFyWk">YouTube</a>
+      <p style="margin:8px 0 0;font-size:.85rem;opacity:.8">© 2026 kbaggen · Firmware free for private use · Docs and 3D models <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · No warranty<br><a href="https://github.com/kbaggen/FermentCUBE/blob/main/LICENSE.md">Licence</a> · <a href="https://github.com/kbaggen/FermentCUBE/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></p>
+    </div>
+    <a href="https://www.buymeacoffee.com/kbaggen"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20Beer!&emoji=%F0%9F%8D%BA&slug=kbaggen&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a Beer!" height="40"></a>
+  </div>
+</footer>
+</body>
+</html>
