@@ -583,6 +583,26 @@
       <p class="note">The wiki page has the picture of the data and a spreadsheet that fits the polynomial: <a href="https://github.com/kbaggen/FermentCUBE/wiki/Using-Polynomial-to-archive-higher-SG-precision">Using a polynomial to get a higher SG precision</a>.</p>
     </details>
 
+    <details id="faq-temperature">
+      <summary>How do I connect the temperature probe (temperature shield)?</summary>
+      <p>A small adapter board, the temperature shield, carries the 4.7 k&Omega; resistor between data and VCC and a screw terminal for the DS18B20 probe. You then do not solder wires to the logger, and the probe is easy to unplug.</p>
+      <p><b>You need:</b> a waterproof DS18B20 probe, and the shield (or any board with a screw terminal and a 4.7 k&Omega; resistor).</p>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Logger</th><th>GND</th><th>Data</th><th>VCC</th></tr></thead>
+        <tbody>
+          <tr><td>ESP32-S3 DevKitC-1</td><td>G39</td><td>G40</td><td>G41</td></tr>
+          <tr><td>AtomS3 / AtomS3 Lite</td><td>G5</td><td>G7</td><td>G6 (3V3)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Probe wires: black to GND, yellow to data, red to VCC. Probe wire colours can differ, so check the ones on yours.</p>
+      <p><b>Check it:</b> open the logger's web page. The temperature shows in the readings. If it shows nothing, set the probe pin under <i>Pins</i> on the settings page, or choose <i>Not used</i> if you have no probe.</p>
+      <ul>
+        <li><b>Probe gets hot:</b> unplug it at once and swap data and VCC.</li>
+        <li><b>No reading:</b> check that the 4.7 k&Omega; resistor sits between data and VCC, and try another probe.</li>
+      </ul>
+      <p class="note">More on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Temperature-shield">wiki page</a>.</p>
+    </details>
+
     <p class="note" style="margin-top:20px">Looking for something else? Open the full <a href="https://github.com/kbaggen/FermentCUBE/wiki">wiki</a>.</p>
   </div>
 </section>
