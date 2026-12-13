@@ -43,6 +43,7 @@ Older builds (Wemos D1 Mini and ESP32 DevKit V1) can also be installed from the 
 Everything else lives on the homepage:
 
 * [How it works](https://kbaggen.github.io/FermentCUBE/#how) and [a real batch in Brewfather](https://share.brewfather.app/rhadnVuxhFxjFZ)
+* [Bubble detection by vibration: tips for a good blop](https://github.com/kbaggen/FermentCUBE/wiki/CO2%E2%80%90Blops-pr-min.-(BPM)-detection-by-vibration) (wiki)
 * [Pins and wiring](https://kbaggen.github.io/FermentCUBE/#hardware), for the ATOM S3R and the ESP32-S3 DevKitC-1
 * [3D-printable boxes](https://kbaggen.github.io/FermentCUBE/#boxes): the vibration box for the ATOM S3R, and a new (untested) vibration box for the ESP32-S3 DevKitC-1, with STL and OpenSCAD files
 * [The sound sensor version](https://kbaggen.github.io/FermentCUBE/sound.html): parts, pins, settings, tuning tips and the sound box

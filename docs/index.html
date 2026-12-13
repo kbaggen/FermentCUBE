@@ -181,7 +181,7 @@
     <h2>One small cube, your whole fermentation in Brewfather</h2>
     <p class="sub">FermentCUBE sends everything to Brewfather as a Custom Stream, so it shows up next to your recipe and batch.</p>
     <div class="grid g3">
-      <div class="card"><div class="icon">🫧</div><h3>Bubbles per minute</h3><p>Counts the airlock activity by vibration with the built-in IMU of the AtomS3R. A <a href="sound.html">sound sensor version</a> is also possible.</p></div>
+      <div class="card"><div class="icon">🫧</div><h3>Bubbles per minute</h3><p>Counts the airlock activity by vibration with the built-in IMU of the AtomS3R. <a href="https://github.com/kbaggen/FermentCUBE/wiki/CO2%E2%80%90Blops-pr-min.-(BPM)-detection-by-vibration">Tips for a good blop</a>. A <a href="sound.html">sound sensor version</a> is also possible.</p></div>
       <div class="card"><div class="icon">📈</div><h3>Gravity and temperature</h3><p>Picks up a <b>TILT</b> hydrometer or a <b>RAPT Pill</b> over Bluetooth, or an <b>iSPINDEL</b> over WiFi, and forwards the readings.</p></div>
       <div class="card"><div class="icon">🌡️</div><h3>Wort temperature</h3><p>Reads a waterproof DS18B20 probe, for an exact temperature even without a hydrometer.</p></div>
       <div class="card"><div class="icon">⏱️</div><h3>Pressure</h3><p>Logs the pressure during fermentation with an analog 0.5–4.5 V pressure sensor. <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">More on the wiki</a>.</p></div>
@@ -277,6 +277,7 @@
         <video src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vibration version on the airlock"></video>
         <h3>Vibration version <span class="tag y">AtomS3R LCD</span></h3>
         <p>The built-in IMU feels every bubble through the airlock. The screen shows the bubbles. Also works on the AtomS3 LCD <span class="tag">EOL</span>.</p>
+        <p><a href="#faq-vibration">How to get a good blop</a> &middot; <a href="https://github.com/kbaggen/FermentCUBE/wiki/CO2%E2%80%90Blops-pr-min.-(BPM)-detection-by-vibration">wiki page</a></p>
       </div>
       <div class="card">
         <h3>Prefer sound? <span class="tag">optional</span></h3>
@@ -527,6 +528,20 @@
     <div class="kicker">FAQ</div>
     <h2>Questions and answers</h2>
     <p class="sub">The pages from the <a href="https://github.com/kbaggen/FermentCUBE/wiki">wiki</a>, in short. Open a question to read the answer.</p>
+
+    <details id="faq-vibration">
+      <summary>How do I get a good bubble count by vibration?</summary>
+      <p>FermentCUBE feels the CO2 leaving the airlock as a small vibration, a "blop". It uses the built-in MPU6886 gyro of the M5Stack ATOM S3R / S3 LCD, or an MPU6050 added to the ESP32-S3 DevKitC-1. Attach it to your S-airlock and keep other vibrations away from it.</p>
+      <ul>
+        <li><b>Airtight fermenter:</b> be a "leak hunter". A leak lets the CO2 out without passing the airlock, so the logger never feels it.</li>
+        <li><b>Attach it to the S-airlock</b>, for example with the <a href="#boxes">vibration box</a>.</li>
+        <li><b>About 5 ml of water</b> in the airlock, so it evens out the pressure and gives the best blop.</li>
+        <li><b>Isolate it from other vibrations,</b> and make sure the cables don't dampen the vibration.</li>
+        <li><b>Try your airlocks:</b> not all S-airlocks behave the same, so test until you find the best one.</li>
+        <li><b>Follow the blops per minute (BPM)</b> in Brewfather.</li>
+      </ul>
+      <p class="note">More on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/CO2%E2%80%90Blops-pr-min.-(BPM)-detection-by-vibration">wiki page</a>.</p>
+    </details>
 
     <details>
       <summary>How do I build the pressure sensor?</summary>
