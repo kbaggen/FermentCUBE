@@ -12,6 +12,7 @@ The FermentCUBE firmware is closed source, but it is built with the open-source 
 | [ArduinoJson](https://github.com/bblanchon/ArduinoJson) | Benoit Blanchon | [MIT](https://github.com/bblanchon/ArduinoJson/blob/7.x/LICENSE.txt) |
 | [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) (incl. NimBLEBeacon) | h2zero, based on Apache Mynewt NimBLE | [Apache 2.0](https://github.com/h2zero/NimBLE-Arduino/blob/master/LICENSE) |
 | [OneWire](https://github.com/PaulStoffregen/OneWire) | Paul Stoffregen and others | [MIT-style](https://github.com/PaulStoffregen/OneWire/blob/master/OneWire.cpp) (in the source file) |
+| [EcoDs18b20](https://github.com/ecosensors/EcoDs18b20) | EcoSensors (© 2026) | [MIT](https://github.com/ecosensors/EcoDs18b20/blob/master/LICENSE) |
 | [ESP32SSDP](https://github.com/luc-github/ESP32SSDP) | Hristo Gochkov, Luc Lebosse, based on uSSDP by Filippo Sallemi | [MIT](https://github.com/luc-github/ESP32SSDP/blob/master/LICENSE) |
 
 ## About the LGPL 2.1 (Arduino core for ESP32)
