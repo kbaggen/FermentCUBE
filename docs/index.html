@@ -180,7 +180,7 @@
     <h2>One small cube, your whole fermentation in Brewfather</h2>
     <p class="sub">FermentCUBE sends everything to Brewfather as a Custom Stream, so it shows up next to your recipe and batch.</p>
     <div class="grid g3">
-      <div class="card"><div class="icon">🫧</div><h3>Bubbles per minute</h3><p>Counts the airlock activity by sound with a small microphone sensor, or by vibration with the built-in IMU of the AtomS3R.</p></div>
+      <div class="card"><div class="icon">🫧</div><h3>Bubbles per minute</h3><p>Counts the airlock activity by vibration with the built-in IMU of the AtomS3R. A <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">sound sensor version</a> is also possible.</p></div>
       <div class="card"><div class="icon">📈</div><h3>Gravity and temperature</h3><p>Picks up a <b>TILT</b> hydrometer or a <b>RAPT Pill</b> over Bluetooth, or an <b>iSPINDEL</b> over WiFi, and forwards the readings.</p></div>
       <div class="card"><div class="icon">🌡️</div><h3>Wort temperature</h3><p>Reads a waterproof DS18B20 probe, for an exact temperature even without a hydrometer.</p></div>
       <div class="card"><div class="icon">⏱️</div><h3>Pressure</h3><p>Logs the pressure during fermentation with an analog 0.5–4.5 V pressure sensor. <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">More on the wiki</a>.</p></div>
@@ -269,8 +269,8 @@
 <section id="hardware" class="alt">
   <div class="wrap">
     <div class="kicker">Hardware</div>
-    <h2>Two versions, pick your way to count bubbles</h2>
-    <p class="sub">Both use an M5Stack ATOM with an ESP32-S3. Everything else is optional, so you can start small and add sensors later.</p>
+    <h2>Counts bubbles by vibration</h2>
+    <p class="sub">An M5Stack ATOM S3R LCD with an ESP32-S3 on the airlock. Everything else is optional, so you can start small and add sensors later.</p>
     <div class="grid g2 boards">
       <div class="card">
         <video src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vibration version on the airlock"></video>
@@ -278,9 +278,10 @@
         <p>The built-in IMU feels every bubble through the airlock. The screen shows the bubbles. Also works on the AtomS3 LCD <span class="tag">EOL</span>.</p>
       </div>
       <div class="card">
-        <video src="img/fermentcube-sound.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Sound version on the airlock"></video>
-        <h3>Sound version <span class="tag y">AtomS3 Lite</span></h3>
-        <p>A small LM393 microphone sensor listens to the airlock. A balloon keeps moisture off it, and a strip of tape keeps the fragile mic steady.</p>
+        <h3>Prefer sound? <span class="tag">optional</span></h3>
+        <p>FermentCUBE can also count bubbles by sound, with a small LM393 microphone sensor on an ATOM S3 Lite or an ESP32-S3 DevKitC-1. The same firmware runs both versions.</p>
+        <p>Parts, pins, settings, tuning tips and the 3D-printed sound box are on the wiki.</p>
+        <p><a class="btn line" href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">Sound sensor version on the wiki</a></p>
       </div>
     </div>
 
@@ -288,46 +289,42 @@
       <div>
         <h3>Parts list</h3>
         <ul>
-          <li>An <b>M5Stack ATOM S3R LCD</b> (vibration), or an <b>M5Stack ATOM S3 Lite</b> (sound)</li>
-          <li>Optional: a <b>sound sensor</b> (LM393 type module)</li>
+          <li>An <b>M5Stack ATOM S3R LCD</b>, or an <b>ESP32-S3 DevKitC-1</b> with an MPU6050 gyro</li>
           <li>Optional: a <b>DS18B20</b> temperature probe, with a 4.7 kΩ resistor between data and 3V3</li>
           <li>Optional: a <b>pressure sensor</b> (0.5–4.5 V, for example 55 PSI)</li>
-          <li>Optional: one of the two <a href="#boxes">3D-printable boxes</a></li>
+          <li>Optional: a <a href="#boxes">3D-printable box</a></li>
           <li>Optional, for temperature control: a <b>Shelly</b> or <b>Tasmota</b> WiFi smart plug</li>
         </ul>
         <h3 style="margin-top:24px">Supported boards</h3>
         <div class="tablewrap"><table>
           <tr><th>Board</th><th>Chip</th><th>Built-in IMU</th><th>Bubbles by</th></tr>
-          <tr><td>M5Stack ATOM S3 Lite</td><td>ESP32-S3</td><td>none</td><td>sound</td></tr>
-          <tr><td>M5Stack ATOM S3R LCD</td><td>ESP32-S3</td><td>yes</td><td>vibration or sound</td></tr>
-          <tr><td>ESP32-S3 DevKitC-1</td><td>ESP32-S3</td><td>none (add an MPU6050)</td><td>sound or vibration</td></tr>
+          <tr><td>M5Stack ATOM S3R LCD</td><td>ESP32-S3</td><td>yes</td><td>vibration</td></tr>
+          <tr><td>ESP32-S3 DevKitC-1</td><td>ESP32-S3</td><td>none (add an MPU6050)</td><td>vibration</td></tr>
           <tr><td>M5Stack Sticks (S3 based)</td><td>ESP32-S3</td><td>yes</td><td>expected to work, needs its own pin mapping</td></tr>
         </table></div>
         <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini and ESP32 DevKit V1) can still be installed from the <a href="#install">Install</a> section, but are legacy and not supported in the longer run.</p>
+        <p class="note" style="margin-top:10px">The optional sound version (ATOM S3 Lite) is on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">wiki</a>.</p>
       </div>
     </div>
 
     <h3 style="margin-top:40px">Pins</h3>
     <p class="sub" style="margin-bottom:14px">Wire the sensors as below. All pins can be changed on the settings page, and each sensor can be set to <i>Not used</i>.</p>
     <div class="tablewrap"><table>
-      <tr><th>Function</th><th>ATOM S3R / S3 LCD</th><th>ATOM S3 Lite</th><th>ESP32-S3 DevKitC-1</th></tr>
-      <tr><td>Sound sensor (bubbles)</td><td>Gyro (vibration)</td><td><b>G39</b></td><td><b>G5</b> (or the MPU6050 gyro)</td></tr>
-      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G2</b></td><td><b>G10</b> (through a 10 k&Omega; / 20 k&Omega; divider)</td></tr>
-      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G7</b></td><td><b>G40</b></td></tr>
-      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td><b>G5</b> (for temp)</td><td><b>G39</b> (for temp)</td></tr>
-      <tr><td>Extra GND pin 2</td><td>Not used</td><td><b>G38</b> (for sound)</td><td><b>G4</b> (for sound)</td></tr>
-      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td><b>G6</b> (for temp)</td><td><b>G41</b> (for temp)</td></tr>
-      <tr><td>Extra 3V3 pin 2</td><td>Not used</td><td>Not used</td><td><b>G6</b> (for sound)</td></tr>
-      <tr><td>MPU6050 gyro (optional)</td><td>Not needed</td><td>Not used</td><td>SDA <b>G18</b>, SCL <b>G17</b>, GND <b>G16</b>, VCC <b>G15</b></td></tr>
-      <tr><td>Built-in IMU</td><td>yes</td><td>none</td><td>none</td></tr>
-      <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td><td>RGB LED</td></tr>
+      <tr><th>Function</th><th>ATOM S3R / S3 LCD</th><th>ESP32-S3 DevKitC-1</th></tr>
+      <tr><td>Bubbles by</td><td>Built-in IMU (vibration)</td><td>MPU6050 gyro (vibration)</td></tr>
+      <tr><td>MPU6050 gyro</td><td>Not needed</td><td>SDA <b>G18</b>, SCL <b>G17</b>, GND <b>G16</b>, VCC <b>G15</b></td></tr>
+      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G10</b> (through a 10 k&Omega; / 20 k&Omega; divider)</td></tr>
+      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G40</b></td></tr>
+      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td><b>G39</b> (for temp)</td></tr>
+      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td><b>G41</b> (for temp)</td></tr>
+      <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td></tr>
     </table></div>
     <details>
       <summary>Wiring notes</summary>
       <ul>
         <li><b>Pressure sensor:</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 35 PSI with a 55 PSI sensor.</li>
-        <li><b>Sound sensor:</b> turn the small potentiometer up until the LED blinks on a real bubble and follows your bubbling rate, and no further. Remove ghost bubbles with the sound filter in the settings.</li>
         <li><b>Temperature probe:</b> a 4.7 kΩ resistor between data and 3V3. The extra GND and 3V3 pins power the probe from the pins next to its data pin.</li>
+        <li><b>Sound sensor:</b> the pins for the optional sound version are on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">wiki</a>.</li>
       </ul>
     </details>
   </div>
@@ -337,8 +334,8 @@
   <div class="wrap">
     <div class="kicker">3D-printed boxes</div>
     <h2>Print a box for your logger</h2>
-    <p class="sub">Three boxes: one for each ATOM version, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides.</p>
-    <div class="grid g3">
+    <p class="sub">Two vibration boxes: one for the ATOM S3R LCD, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides. The sound box for the optional sound version is on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">wiki</a>.</p>
+    <div class="grid g2">
       <div class="card">
         <div class="swap shot" style="margin-bottom:14px">
           <img src="img/box-vibration.png" alt="The FermentCUBE vibration box with the raised logo on its side" loading="lazy">
@@ -352,22 +349,6 @@
           <a class="btn line" href="stl/fermentcube-vibration-box-logo-white.stl" download>Logo white</a>
           <a class="btn line" href="stl/fermentcube-vibration-box-logo-yellow.stl" download>Logo yellow</a>
           <a class="btn line" href="stl/fermentcube-vibration-box.scad" download>OpenSCAD</a>
-        </div>
-      </div>
-      <div class="card">
-        <img class="shot" src="img/box-sound.png" alt="The FermentCUBE sound box with its tall airlock cap and the raised logo" loading="lazy" style="margin-bottom:14px">
-        <h3>Sound box <span class="tag y">AtomS3 Lite</span></h3>
-        <p>A straight arm to a 26 mm tall cap with a sealing rim halfway up, so the sound sensor sits above the water. The sensor's 3-pin wire goes through a hole in the arm, and the DS18B20 probe through the hole in the floor.</p>
-<details class="warn">
-          <summary>⚠ Untested: read before printing</summary>
-          <p>This box has not been fully tested on a real airlock yet. Sound sensors, wires, airlocks and AtomS3 Lite fits vary, so check the measurements against your own parts and adjust the settings at the top of the OpenSCAD file to fit your needs before printing. Use it at your own risk.</p>
-        </details>
-        <div class="dl">
-          <a class="btn primary" href="stl/fermentcube-sound-box.stl" download>STL, one piece</a>
-          <a class="btn line" href="stl/fermentcube-sound-box-body.stl" download>Body</a>
-          <a class="btn line" href="stl/fermentcube-sound-box-logo-white.stl" download>Logo white</a>
-          <a class="btn line" href="stl/fermentcube-sound-box-logo-yellow.stl" download>Logo yellow</a>
-          <a class="btn line" href="stl/fermentcube-sound-box.scad" download>OpenSCAD</a>
         </div>
       </div>
       <div class="card">
@@ -410,7 +391,7 @@
     <div class="grid g2" style="align-items:start">
       <div class="card">
         <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
-        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD) and the sound version (S3 Lite).</p>
+        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD). The same firmware runs the optional <a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">sound version</a> on the S3 Lite.</p>
         <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
         <p class="ver">Version 1.0 &middot; built 12 Dec 2026, 23:40</p>
         <details>
@@ -428,7 +409,6 @@
         <p class="ver">Version 1.0 &middot; built 12 Dec 2026, 20:06</p>
           <a href="img/pinout-s3devkit.png" target="_blank" rel="noopener"><img src="img/pinout-s3devkit.png" alt="Pinout diagram for the ESP32-S3 DevKitC-1 with sound sensor, pressure sensor, temperature probe and MPU6050" loading="lazy"></a>
           <ul>
-            <li><b>Sound sensor:</b> OUT to G5, GND to G4, 3V3 to G6.</li>
             <li><b>Temperature probe:</b> data to G40, GND to G39, VCC to G41, and a 4.7 k&Omega; resistor between data and VCC.</li>
             <li><b>MPU6050 (optional):</b> SDA to G18, SCL to G17, GND to G16, VCC to G15.</li>
             <li><b>Pressure sensor:</b> signal to G10 through a 10 k&Omega; / 20 k&Omega; divider, 5 V from the 5V pin.</li>
@@ -506,7 +486,7 @@
         <summary>All settings explained</summary>
         <div class="tablewrap" style="margin-top:12px"><table>
           <tr><th>Section</th><th>What you set</th></tr>
-          <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor, 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
+          <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor (<a href="https://github.com/kbaggen/FermentCUBE/wiki/Sound-sensor-version">sound version</a>), 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
           <tr><td><b>Brewfather</b></td><td>The Custom Stream link, and your credentials (user ID and API key with <code>batches.read</code>) for the set temperature.</td></tr>
           <tr><td><b>eHydrometer</b></td><td>0 = logger alone. TILT colour (1–8), RAPT Pill MAC address (or 100), or iSPINDEL chip ID. A polynomial corrects the gravity, e.g. <code>1*sg+0.003</code>.</td></tr>
           <tr><td><b>Pressure sensor</b></td><td>Baseline volt (at zero pressure) and PSI factor, for a 55 PSI sensor.</td></tr>
