@@ -332,8 +332,8 @@
   <div class="wrap">
     <div class="kicker">3D-printed boxes</div>
     <h2>Print a box for your logger</h2>
-    <p class="sub">Two boxes, one for each version. Both are a 28 × 28 mm tower that holds the ATOM near the top, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides.</p>
-    <div class="grid g2">
+    <p class="sub">Three boxes: one for each ATOM version, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides.</p>
+    <div class="grid g3">
       <div class="card">
         <div class="swap shot" style="margin-bottom:14px">
           <img src="img/box-vibration.png" alt="The FermentCUBE vibration box with the raised logo on its side" loading="lazy">
@@ -361,6 +361,21 @@
           <a class="btn line" href="stl/fermentcube-sound-box.scad" download>OpenSCAD</a>
         </div>
       </div>
+      <div class="card">
+        <img class="shot" src="img/box-s3devkit.png" alt="The FermentCUBE vibration box for the ESP32-S3 DevKitC-1: a tall tower with an arm to the airlock cap and the raised logo" loading="lazy" style="margin-bottom:14px">
+        <h3>Vibration box <span class="tag y">ESP32-S3 DevKitC-1</span></h3>
+        <p>The board stands upright in a 29 × 30 mm tower, USB end down, so the USB-C cable comes up through the floor. There is room in front of the pins for an MPU6050, and the back wall is thinned to 0.5 mm in front of the LEDs, so the blink shows through semi-transparent PETG.</p>
+        <p class="note">Not test-printed yet. Print the <i>fit test</i> first: the bottom 16 mm, to check your board and cable before printing the whole box.</p>
+        <div class="dl">
+          <a class="btn primary" href="stl/fermentcube-s3devkit-vibration-box.stl" download>STL, one piece</a>
+          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-lid.stl" download>Lid</a>
+          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-fit-test.stl" download>Fit test</a>
+          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-body.stl" download>Body</a>
+          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-logo-white.stl" download>Logo white</a>
+          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-logo-yellow.stl" download>Logo yellow</a>
+          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box.scad" download>OpenSCAD</a>
+        </div>
+      </div>
     </div>
     <details>
       <summary>Printing tips</summary>
@@ -369,7 +384,7 @@
         <li><b>Logo in colour:</b> load <i>Body</i>, <i>Logo white</i> and <i>Logo yellow</i> together in your slicer as one multi-part object. They line up by themselves. Give each part its own filament.</li>
         <li><b>Material:</b> PETG handles the damp air around a fermenter better than PLA.</li>
         <li><b>Supports:</b> print with the open top up. The arm and the cap may need supports underneath.</li>
-        <li><b>Your own changes:</b> the OpenSCAD files have settings at the top, for example the logo size, raised or engraved logo, and the fit around the ATOM.</li>
+        <li><b>Your own changes:</b> the OpenSCAD files have settings at the top, for example the logo size, raised or engraved logo, and the fit around the ATOM or the DevKitC-1 (clone boards vary a little in size).</li>
       </ul>
     </details>
   </div>
