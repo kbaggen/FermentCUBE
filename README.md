@@ -10,20 +10,20 @@
 
 For temperature control, it reads the set temperature from Brewfather and follows your fermentation plan. It switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network.
 
-It runs on M5Stack ATOM boards (ESP32-S3).
+It runs on ESP32-S3 boards: the M5Stack ATOM S3R LCD, or an ESP32-S3 DevKitC-1 with an MPU6050 gyro.
 
 It can log:
 
 * **Gravity and temperature** from a **TILT** hydrometer or a **RAPT Pill** (Bluetooth), or from an **iSPINDEL** (WiFi)
-* **Bubbles per minute (BPM)**, by sound or by vibration
-* **Wort temperature** from a DS18B20 probe
+* **Bubbles per minute (BPM)**, by vibration (an optional [sound sensor version](https://kbaggen.github.io/FermentCUBE/sound.html) is also possible)
+* **Wort temperature** from a DS18B20 probe (the shield version, with the 4.7 kΩ resistor on board)
 * **Pressure** during fermentation ([wiki](https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor))
 
 <br clear="left"/>
 
 ## Quick start
 
-1. **Get the hardware:** an M5Stack ATOM S3R LCD (vibration) or ATOM S3 Lite (sound), plus the optional sensors. See [Hardware](https://kbaggen.github.io/FermentCUBE/#hardware).
+1. **Get the hardware:** an M5Stack ATOM S3R LCD, or an ESP32-S3 DevKitC-1 with an MPU6050, plus the optional sensors. See [Hardware](https://kbaggen.github.io/FermentCUBE/#hardware).
 2. **Install the firmware** straight from your browser (Chrome or Edge) on the [Install](https://kbaggen.github.io/FermentCUBE/#install) page.
 3. **Set it up:** join the logger's WiFi, enter your own WiFi, then open `http://fermentcube.local` and add your Brewfather Custom Stream link and credentials. See [Setup](https://kbaggen.github.io/FermentCUBE/#setup).
 
@@ -31,8 +31,10 @@ It can log:
 
 | Board | Chip | Built-in IMU | Bubble detection |
 |---|---|---|---|
-| M5Stack ATOM S3 Lite | ESP32-S3 | none | sound |
-| M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) or sound |
+| M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) |
+| ESP32-S3 DevKitC-1 | ESP32-S3 | none (add an MPU6050) | vibration (MPU6050) |
+
+The optional **sound sensor version** (M5Stack ATOM S3 Lite with an LM393 microphone module) has its own page: [Sound sensor version](https://kbaggen.github.io/FermentCUBE/sound.html).
 
 Older builds (Wemos D1 Mini and ESP32 DevKit V1) can also be installed from the homepage, as legacy.
 
@@ -41,7 +43,9 @@ Older builds (Wemos D1 Mini and ESP32 DevKit V1) can also be installed from the 
 Everything else lives on the homepage:
 
 * [How it works](https://kbaggen.github.io/FermentCUBE/#how) and [a real batch in Brewfather](https://share.brewfather.app/rhadnVuxhFxjFZ)
-* [Pins and wiring](https://kbaggen.github.io/FermentCUBE/#hardware)
+* [Pins and wiring](https://kbaggen.github.io/FermentCUBE/#hardware), for the ATOM S3R and the ESP32-S3 DevKitC-1
+* [3D-printable boxes](https://kbaggen.github.io/FermentCUBE/#boxes): the vibration box for the ATOM S3R, and a new (untested) vibration box for the ESP32-S3 DevKitC-1, with STL and OpenSCAD files
+* [The sound sensor version](https://kbaggen.github.io/FermentCUBE/sound.html): parts, pins, settings, tuning tips and the sound box
 * [The web interface and all settings](https://kbaggen.github.io/FermentCUBE/#gui)
 * [Supported smart plugs](https://kbaggen.github.io/FermentCUBE/#plugs)
 * The [wiki](https://github.com/kbaggen/FermentCUBE/wiki) for pressure sensors, iSPINDEL and smart plugs
@@ -49,3 +53,5 @@ Everything else lives on the homepage:
 ## Repository
 
 * `docs/` – the homepage (GitHub Pages) and the web installer (`manifest-*.json`, `firmware/`)
+* `docs/sound.html` – the sound sensor version page
+* `docs/stl/` – the 3D-printable boxes (STL and OpenSCAD)
