@@ -580,6 +580,8 @@
       <p>Enter the polynomial under <i>eHydrometer repeating</i> on the settings page. It can be up to 200 characters, and is written like this:</p>
       <p><code>225.59 * sg * sg * sg - 691.88 * sg * sg + 708.17 * sg - 240.88</code></p>
       <p>A simple correction works the same way. <code>1*sg+0.003</code> adds 3 points to the gravity.</p>
+      <p>If your hydrometer is affected by temperature when you cold crash, add a temperature correction: <code>1*sg - (0.00015*(temp-20))</code>. At 10&nbsp;&deg;C it adds 1.5 SG points.</p>
+      <p>With an iSPINDEL using the data format &quot;1.041&quot; (decimals in the polynomial calculation), use <code>1000*sg</code>, <code>1000*sg + 3</code> or <code>1000*sg - (0.15*(temp-20))</code> instead.</p>
       <p class="note">The wiki page has the picture of the data and a spreadsheet that fits the polynomial: <a href="https://github.com/kbaggen/FermentCUBE/wiki/Using-Polynomial-to-archive-higher-SG-precision">Using a polynomial to get a higher SG precision</a>.</p>
     </details>
 
