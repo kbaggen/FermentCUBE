@@ -310,15 +310,17 @@
     <h3 style="margin-top:40px">Pins</h3>
     <p class="sub" style="margin-bottom:14px">Wire the sensors as below. All pins can be changed on the settings page, and each sensor can be set to <i>Not used</i>.</p>
     <div class="tablewrap"><table>
-      <tr><th>Function</th><th>ATOM S3R / S3 LCD</th><th>ATOM S3 Lite</th></tr>
-      <tr><td>Sound sensor (bubbles)</td><td>Gyro (vibration)</td><td><b>G39</b></td></tr>
-      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G2</b></td></tr>
-      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G7</b></td></tr>
-      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td><b>G5</b> (for temp)</td></tr>
-      <tr><td>Extra GND pin 2</td><td>Not used</td><td><b>G38</b> (for sound)</td></tr>
-      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td><b>G6</b> (for temp)</td></tr>
-      <tr><td>Built-in IMU</td><td>yes</td><td>none</td></tr>
-      <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td></tr>
+      <tr><th>Function</th><th>ATOM S3R / S3 LCD</th><th>ATOM S3 Lite</th><th>ESP32-S3 DevKitC-1</th></tr>
+      <tr><td>Sound sensor (bubbles)</td><td>Gyro (vibration)</td><td><b>G39</b></td><td><b>G5</b> (or the MPU6050 gyro)</td></tr>
+      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G2</b></td><td><b>G10</b> (through a 10 k&Omega; / 20 k&Omega; divider)</td></tr>
+      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G7</b></td><td><b>G40</b></td></tr>
+      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td><b>G5</b> (for temp)</td><td><b>G39</b> (for temp)</td></tr>
+      <tr><td>Extra GND pin 2</td><td>Not used</td><td><b>G38</b> (for sound)</td><td><b>G4</b> (for sound)</td></tr>
+      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td><b>G6</b> (for temp)</td><td><b>G41</b> (for temp)</td></tr>
+      <tr><td>Extra 3V3 pin 2</td><td>Not used</td><td>Not used</td><td><b>G6</b> (for sound)</td></tr>
+      <tr><td>MPU6050 gyro (optional)</td><td>Not needed</td><td>Not used</td><td>SDA <b>G18</b>, SCL <b>G17</b>, GND <b>G16</b>, VCC <b>G15</b></td></tr>
+      <tr><td>Built-in IMU</td><td>yes</td><td>none</td><td>none</td></tr>
+      <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td><td>RGB LED</td></tr>
     </table></div>
     <details>
       <summary>Wiring notes</summary>
