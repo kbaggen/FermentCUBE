@@ -273,6 +273,31 @@
     <div class="kicker">Hardware</div>
     <h2>Counts bubbles by vibration</h2>
     <p class="sub">An M5Stack ATOM S3R LCD with an ESP32-S3 on the airlock. Everything else is optional, so you can start small and add sensors later.</p>
+    <div style="margin:0 0 36px">
+      <h3>Build it yourself, or ask for a ready-made one</h3>
+      <p>FermentCUBE is a do-it-yourself project. You buy the board and the sensors yourself, and you print the box yourself. The firmware, the box files and the guides are free here.</p>
+      <div class="grid g2" style="margin:14px 0">
+        <div class="card">
+          <h3>You get here</h3>
+          <ul>
+            <li>The firmware, installed from your browser</li>
+            <li>The box files (STL and OpenSCAD)</li>
+            <li>Pinouts, settings and guides</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>You buy and make yourself</h3>
+          <ul>
+            <li>The board: an M5Stack ATOM S3R LCD, an ATOM S3 Lite or an ESP32-S3 DevKitC-1</li>
+            <li>The sensors: the DS18B20 probe, and a pressure sensor if you want one</li>
+            <li>A 3D-printed box, on your own printer or from a print service</li>
+            <li>A USB-C cable and a power supply</li>
+          </ul>
+        </div>
+      </div>
+      <p>Prefer not to build? I sometimes make a few flashed and tested loggers in small batches. <a href="https://github.com/kbaggen">Write to me on GitHub</a> to hear when the next batch is ready.</p>
+    </div>
+
     <div class="grid g2 boards">
       <div class="card">
         <video src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vibration version on the airlock"></video>
@@ -291,6 +316,7 @@
     <div style="margin-top:40px">
       <div>
         <h3>Parts list</h3>
+        <p>Everything below you buy yourself.</p>
         <ul>
           <li>An <b>M5Stack ATOM S3R LCD</b>, or an <b>ESP32-S3 DevKitC-1</b> with an MPU6050 gyro</li>
           <li>Optional: a <b>DS18B20</b> temperature probe, the <b>shield version</b>: the waterproof probe with a small adapter board that already has the 4.7 kΩ pull-up resistor and screw terminals, so there is nothing to solder</li>
@@ -337,7 +363,7 @@
   <div class="wrap">
     <div class="kicker">3D-printed boxes</div>
     <h2>Print a box for your logger</h2>
-    <p class="sub">Two vibration boxes: one for the ATOM S3R LCD, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides. The sound box for the optional sound version has <a href="sound.html">its own page</a>.</p>
+    <p class="sub">Two vibration boxes: one for the ATOM S3R LCD, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides. The sound box for the optional sound version has <a href="sound.html">its own page</a>. No printer? A local print service or a maker space can print the STL files for you.</p>
     <div class="grid g2">
       <div class="card">
         <div class="swap shot" style="margin-bottom:14px">
@@ -390,7 +416,7 @@
   <div class="wrap">
     <div class="kicker">Install</div>
     <h2>Install the firmware from your browser</h2>
-    <p class="sub">Plug in the board with a USB data cable, open this page in <b>Chrome or Edge</b> on a computer, and press the button for your board. Nothing to download.</p>
+    <p class="sub">Plug in the board with a USB data cable, open this page in <b>Chrome or Edge</b> on a computer, and press the button for your board. Nothing to download. The firmware is free for private use, and this page flashes the board you bought.</p>
     <div class="grid g2" style="align-items:start">
       <div class="card">
         <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
