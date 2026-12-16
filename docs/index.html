@@ -130,6 +130,9 @@
   .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 3vmin; cursor: zoom-out; }
   .lightbox[hidden] { display: none; }
   .lightbox video { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; cursor: default; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .vibzoom { width: 100%; margin-bottom: 12px; }
+  .vibzoom video { margin-bottom: 0 !important; }
+  .lightbox video.vib2x { max-width: none; max-height: none; }
   .lb-close { position: absolute; top: 12px; right: 16px; background: none; border: 0; color: #fff; font-size: 38px; line-height: 1; cursor: pointer; }
   details.warn { border: 1px solid var(--yellow); border-left-width: 4px; background: var(--soft); margin: 12px 0 0; padding: 10px 14px; font-size: .95rem; }
   details.warn summary { color: var(--text); }
@@ -275,7 +278,14 @@
     <p class="sub">An M5Stack ATOM S3R LCD on the airlock. Everything else is optional, so you can start small and add sensors later.</p>
     <div class="grid g2 boards">
       <div class="card">
-        <video src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vibration version on the airlock"></video>
+        <button type="button" class="zoomable vibzoom" onclick="openVib()" aria-label="Enlarge the vibration version video">
+          <video id="vib-small" src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vibration version on the airlock"></video>
+          <span class="zoomhint">⤢ Click to enlarge</span>
+        </button>
+        <div id="vib-box" class="lightbox" onclick="closeVib(event)" role="dialog" aria-modal="true" aria-label="Vibration version video" hidden>
+          <button type="button" class="lb-close" onclick="closeVib(null)" aria-label="Close">×</button>
+          <video id="vib-big" src="img/fermentcube-vibration.mp4" loop muted playsinline preload="none"></video>
+        </div>
         <h3>Vibration version <span class="tag y">AtomS3R LCD</span></h3>
         <p>The built-in IMU feels every bubble through the airlock. The screen shows the bubbles. Also works on the AtomS3 LCD <span class="tag">EOL</span>.</p>
         <p><a href="#faq-vibration">How to get a good blop</a> &middot; <a href="https://github.com/kbaggen/FermentCUBE/wiki/CO2%E2%80%90Blops-pr-min.-(BPM)-detection-by-vibration">wiki page</a></p>
@@ -676,6 +686,14 @@
   function openTL(n){var b=document.getElementById('tl-box'+n),v=document.getElementById('tl-big'+n);b.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;v.play().catch(function(){});b.querySelector('.lb-close').focus();}
   function closeTL(e,n){if(e&&e.target.tagName==='VIDEO')return;var b=document.getElementById('tl-box'+n);b.hidden=true;document.getElementById('tl-big'+n).pause();document.body.style.overflow='';}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){['','2','3'].forEach(function(n){if(!document.getElementById('tl-box'+n).hidden)closeTL(null,n);});}});
+  // vibration video: enlarge by at most 100 % (2x the size shown in the card), never larger than the screen
+  function openVib(){var s=document.getElementById('vib-small'),b=document.getElementById('vib-box'),v=document.getElementById('vib-big');
+    var r=s.getBoundingClientRect(),ar=(s.videoWidth&&s.videoHeight)?s.videoWidth/s.videoHeight:854/480;
+    var w=Math.min(r.width,r.height*ar),h=w/ar,W=Math.min(2*w,window.innerWidth*0.94),H=Math.min(2*h,window.innerHeight*0.94);
+    var k=Math.min(W/w,H/h);v.className='vib2x';v.style.width=Math.round(w*k)+'px';v.style.height=Math.round(h*k)+'px';
+    b.hidden=false;document.body.style.overflow='hidden';v.currentTime=s.currentTime||0;v.play().catch(function(){});b.querySelector('.lb-close').focus();}
+  function closeVib(e){if(e&&e.target.tagName==='VIDEO')return;document.getElementById('vib-box').hidden=true;document.getElementById('vib-big').pause();document.body.style.overflow='';}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('vib-box').hidden)closeVib(null);});
 </script>
 </body>
 </html>
