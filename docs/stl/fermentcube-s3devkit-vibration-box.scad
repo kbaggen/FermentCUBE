@@ -121,7 +121,7 @@ slot_block_h   = 4;        // mm, height of those blocks
 led_window     = true;     // false = full-thickness back wall
 led_wall       = 0.5;      // mm, wall left in the window (0.4-0.6 lets the blink through semi-transparent PETG)
 led_window_w   = 20;       // mm, width of the window
-led_window_z   = 3;        // mm, from the inside of the floor to the bottom of the window
+led_window_z   = 11;       // mm, from the inside of the floor to the bottom of the window (moved 8 mm up)
 led_window_h   = 14;       // mm, height of the window
 
 $fa = 1;
