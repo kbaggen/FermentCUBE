@@ -218,13 +218,16 @@ if (part == "all" || part == "box" || part == "assembly") color(BOX_COLOR) trans
 // ================= airlock cap (from the FermentCUBE vibration box) =================
 $fn=60;
 cap_tab_r = 4;   // mm, radius of the three round tabs inside the airlock cap
+cap_pin_r = 1.0; // mm, radius of the three thin pins inside the cap (was 0.8)
+cap_pin_h = 20;  // mm, length of those pins (was 19; 20 = all the way up to the inside of the cap top)
 module airlock_cap_small () {
   union () {
     difference () {
       cylinder(r=24/2, h=22);
       cylinder(r=22.8/2, h=20);
     }
-    for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 11, 0]) cylinder(r = 0.8,h=19);
+    // three thin pins along the inside wall that grip the airlock, 25 % bigger: r 0.8 -> 1.0 and up to the ceiling of the cap (19 -> 20 mm)
+    for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 11, 0]) cylinder(r = cap_pin_r, h = cap_pin_h);
     // three round tabs inside the cap, trimmed so they never stick out of the cap
     intersection() {
       for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 8, 18]) cylinder(r = cap_tab_r, h=2.5);
