@@ -53,7 +53,7 @@ module logo2d() { logo2d_white(); logo2d_yellow(); }
 
 
 // =====================================================================================
-// FermentCUBE vibration box for the ESP32-S3 DevKitC-1 (44 pins, two USB-C ports)
+// FermentCUBE vibration box for the ESP32-S3 DevKitC-1 (44 pins, two USB-C ports), 28 x 64 mm clone board
 // Built on the ESP32 DevKit V1 box: the board stands upright in a tower, USB end down
 // (the cable comes in through the floor), parts facing the back wall, pins facing the
 // front wall. The arm and airlock cap from the FermentCUBE vibration box carry the
@@ -79,22 +79,23 @@ part           = "all";    // "all" = box with the lid beside it, "box" = only t
 show_board     = true;     // see-through board in the preview to check the fit (not printed)
 
 // ---------------- ESP32-S3 DevKitC-1 ----------------
-// Espressif ESP32-S3-DevKitC-1: 62.74 x 25.40 mm, pin rows 22.86 mm apart (1.27 mm in from each edge).
-// Clones (YD-ESP32-S3, "N16R8" boards) are close but not identical: measure yours and adjust.
-board_l        = 62.74;    // mm, board length (USB end to antenna end)
-board_w        = 25.4;     // mm, board width (across the two pin rows)
-board_clear    = 0.2;      // mm per side between the board edges and the side walls (tight, so vibration carries over)
+// Sized for the 28 x 64 mm ESP32-S3 DevKitC-1 clone (dual USB-C "N16R8" boards).
+// Espressif's own board is 62.74 x 25.40 mm: for that one set board_l = 62.74, board_w = 25.4, pin_in = 1.27.
+board_l        = 64;       // mm, board length (USB end to antenna end), measured
+board_w        = 28;       // mm, board width (across the two pin rows), measured
+board_clear    = 0.4;      // mm per side between the board edges and the side walls (0.2 was too tight for an FDM print)
+height_extra   = 0.5;      // mm, extra inside height above the board so the lid always closes
 board_pcb_t    = 1.6;      // mm, board thickness
-pin_in         = 1.27;     // mm, from the board edge to the centre of the pin row
+pin_in         = 1.3;      // mm, from the board edge to the centre of the pin row (rows 25.4 mm apart on the 28 mm clone)
 pin_count      = 22;       // pins per row
 header_t       = 2.5;      // mm, black plastic of the pin headers on the pin side
 slot_clear     = 0.1;      // mm per side in the slots that grip the board (0.05 = tighter, 0.15 = looser)
-lid_press      = 0.2;      // mm, small ribs under the lid that press down on the top edge of the board
+lid_press      = 0;        // mm, small ribs under the lid that press down on the top edge of the board (0 = off)
 box_wall       = 1.5;      // mm, wall thickness (walls and floor)
 box_depth      = 30;       // mm, outside depth of the box, front to back
 comp_space     = 5;        // mm, room between the board and the back wall: the module and USB-C ports are about 3.3 mm tall,
                            // and the USB-C plug body (about 6.5 mm thick) needs this room where it comes up through the floor
-pin_space      = box_depth - 2*box_wall - board_pcb_t - comp_space;   // mm, room in front of the board for headers, pins, plugs and the MPU6050 (19.9 mm)
+pin_space      = box_depth - 2*box_wall - board_pcb_t - comp_space;   // mm, room in front of the board for headers, pins, plugs and the MPU6050 (20.4 mm)
 
 // The bottom edge of the board rests on two narrow ledges at the side walls (the floor between them is open
 // for the USB-C plug). A low rib in front of the board (between the two pin rows) and two thin jaws behind its
@@ -103,9 +104,9 @@ front_rib_w    = 12;       // mm, width of the rib in front of the bottom edge (
 front_rib_t    = 1.2;      // mm, thickness of that rib
 front_rib_h    = 3;        // mm, height of that rib
 
-ledge_w        = 1.2;      // mm, width of the ledges the board stands on (from the side wall in: 0.2 gap + 1 mm of board)
+ledge_w        = 1.2;      // mm, width of the ledges the board stands on (from the side wall in: 0.4 gap + 0.8 mm of board)
 jaw_t          = 1.0;      // mm, thickness of the jaws behind the board's outer edges
-jaw_h          = 3;        // mm, height of those jaws
+jaw_h          = 1.2;      // mm, height of those jaws (low, so they stay below the first solder joints of the pin headers)
 // the floor is open between the ledges, from the front face of the board to the back wall, for the USB-C plug
 
 // lid
@@ -127,11 +128,11 @@ $fa = 1;
 $fs = 0.4;
 
 // ---- box sizes, worked out from the board ----
-inner_w   = board_w + 2*board_clear;          // across (X): 25.8
-inner_l   = pin_space + board_pcb_t + comp_space;   // front to back (Y): 25.5
-box_w     = inner_w + 2*box_wall;             // 28.8
-box_l     = inner_l + 2*box_wall;             // 28.5
-box_h     = box_wall + board_l;               // 64.2: the top of the board is level with the rim
+inner_w   = board_w + 2*board_clear;          // across (X): 28.8
+inner_l   = pin_space + board_pcb_t + comp_space;   // front to back (Y): 27.0
+box_w     = inner_w + 2*box_wall;             // 31.8
+box_l     = inner_l + 2*box_wall;             // 30.0
+box_h     = box_wall + board_l + height_extra;   // 66.0: the top of the board sits 0.5 mm below the rim
 pcb_y     = box_wall + pin_space;             // front face of the board, from the outside of the front wall
 arm_lift  = box_h - 39;                       // the arm and airlock cap move up so their tops line up with the top of the box
 
