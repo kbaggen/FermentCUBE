@@ -217,6 +217,7 @@ if (part == "all" || part == "box" || part == "assembly") color(BOX_COLOR) trans
 
 // ================= airlock cap (from the FermentCUBE vibration box) =================
 $fn=60;
+cap_tab_r = 5;   // mm, radius of the three round tabs inside the airlock cap (was 4)
 module airlock_cap_small () {
   union () {
     difference () {
@@ -224,7 +225,11 @@ module airlock_cap_small () {
       cylinder(r=22.8/2, h=20);
     }
     for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 11, 0]) cylinder(r = 0.8,h=19);
-    for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 8, 18]) cylinder(r = 4,h=2.5);
+    // three round tabs inside the cap, 25 % bigger (r 4 -> 5), trimmed so they don't stick out of the cap
+    intersection() {
+      for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 8, 18]) cylinder(r = cap_tab_r, h=2.5);
+      cylinder(r = 24/2, h = 22);
+    }
     cylinder(r=15.5/2, h=22);
   }
 }
