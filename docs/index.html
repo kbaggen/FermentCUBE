@@ -429,6 +429,7 @@
           </ul>
           <p class="note">The RGB LED on the board blinks amber on each bubble. Not tested on every board yet, so check the pins printed on your own board.</p>
           <p class="note">The board has two USB-C ports, marked UART and USB. Either one powers the board and can flash it. To see the serial monitor text from this build, use the port marked USB.</p>
+          <p class="note"><b>Boot mode:</b> if no port shows up, hold the <b>BOOT</b> button, press and release <b>RST</b>, then release <b>BOOT</b>. Then press Connect again.</p>
         </details>
         <details>
           <summary>ESP32 DevKit V1</summary>
@@ -436,6 +437,7 @@
         <p class="ver">Version 1.0 &middot; built 12 Dec 2026, 19:19</p>
           <a href="devkit-pinout.png" target="_blank" rel="noopener"><img src="devkit-pinout.png" alt="Pinout diagram for the ESP32 DevKit V1 with sound sensor, pressure sensor, temperature probe and MPU6050" loading="lazy"></a>
           <p class="note" style="margin-top:10px">The pressure reading is unstable on the classic ESP32. The picture lists what helps.</p>
+          <p class="note"><b>Boot mode:</b> if no port shows up, hold the <b>BOOT</b> button, press and release <b>EN</b> (the reset button), then release <b>BOOT</b>. Then press Connect again.</p>
         </details>
         <details>
           <summary>Wemos D1 Mini (ESP8266)</summary>
@@ -450,7 +452,7 @@
         </details>
       </div>
     </div>
-    <p class="note" style="margin-top:20px"><b>First install:</b> tick <i>Erase device</i> to clear old settings. For an update, leave it unticked to keep your WiFi and Brewfather settings. If no port shows up, try another USB cable (some only charge), or hold the BOOT button while pressing Connect. On Windows you may need the USB driver from <a href="https://docs.m5stack.com/en/download">M5Stack downloads</a>.</p>
+    <p class="note" style="margin-top:20px"><b>First install:</b> tick <i>Erase device</i> to clear old settings. For an update, leave it unticked to keep your WiFi and Brewfather settings. If no port shows up, try another USB cable (some only charge), or put the board in boot mode (see the note under your board). On Windows you may need the USB driver from <a href="https://docs.m5stack.com/en/download">M5Stack downloads</a>.</p>
   
 
     <div style="margin-top:36px">
