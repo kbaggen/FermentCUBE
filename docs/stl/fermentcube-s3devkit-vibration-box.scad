@@ -84,7 +84,7 @@ show_board     = true;     // see-through board in the preview to check the fit 
 board_l        = 64;       // mm, board length (USB end to antenna end), measured
 board_w        = 28;       // mm, board width (across the two pin rows), measured
 board_clear    = 0.4;      // mm per side between the board edges and the side walls (0.2 was too tight for an FDM print)
-height_extra   = 0.5;      // mm, extra inside height above the board so the lid always closes
+height_extra   = 1.5;      // mm, extra inside height above the board so the lid always closes
 board_pcb_t    = 1.6;      // mm, board thickness
 pin_in         = 1.3;      // mm, from the board edge to the centre of the pin row (rows 25.4 mm apart on the 28 mm clone)
 pin_count      = 22;       // pins per row
@@ -132,7 +132,7 @@ inner_w   = board_w + 2*board_clear;          // across (X): 28.8
 inner_l   = pin_space + board_pcb_t + comp_space;   // front to back (Y): 27.0
 box_w     = inner_w + 2*box_wall;             // 31.8
 box_l     = inner_l + 2*box_wall;             // 30.0
-box_h     = box_wall + board_l + height_extra;   // 66.0: the top of the board sits 0.5 mm below the rim
+box_h     = box_wall + board_l + height_extra;   // 67.0: the top of the board sits 1.5 mm below the rim
 pcb_y     = box_wall + pin_space;             // front face of the board, from the outside of the front wall
 arm_lift  = box_h - 39;                       // the arm and airlock cap move up so their tops line up with the top of the box
 
