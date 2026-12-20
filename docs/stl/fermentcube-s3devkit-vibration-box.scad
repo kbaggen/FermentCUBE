@@ -83,7 +83,8 @@ show_board     = true;     // see-through board in the preview to check the fit 
 // Espressif's own board is 62.74 x 25.40 mm: for that one set board_l = 62.74, board_w = 25.4, pin_in = 1.27.
 board_l        = 64;       // mm, board length (USB end to antenna end), measured
 board_w        = 28;       // mm, board width (across the two pin rows), measured
-board_clear    = 0.4;      // mm per side between the board edges and the side walls (0.2 was too tight for an FDM print)
+board_clear    = 1.0;      // mm per side between the board edges and the side walls: room for an unbroken lid lip
+                           // beside the board edges (the lip has a notch on its inside that holds the board's top edges)
 height_extra   = 1.5;      // mm, extra inside height above the board so the lid always closes
 board_pcb_t    = 1.6;      // mm, board thickness
 pin_in         = 1.3;      // mm, from the board edge to the centre of the pin row (rows 25.4 mm apart on the 28 mm clone)
@@ -105,15 +106,14 @@ front_rib_t    = 1.2;      // mm, thickness of that rib
 front_rib_h    = 20;       // mm, height of that rib (was 3)
 front_rib_gap  = 0;        // mm, gap between the rib and the front face of the board (was 0.1)
 
-ledge_w        = 1.2;      // mm, width of the ledges the board stands on (from the side wall in: 0.4 gap + 0.8 mm of board)
+ledge_w        = 1.8;      // mm, width of the ledges the board stands on (from the side wall in: 1.0 gap + 0.8 mm of board)
 jaw_t          = 1.0;      // mm, thickness of the jaws behind the board's outer edges
 jaw_h          = 1.2;      // mm, height of those jaws (low, so they stay below the first solder joints of the pin headers)
 // the floor is open between the ledges, from the front face of the board to the back wall, for the USB-C plug
 
 // lid
 lid_t          = 2;        // mm, thickness of the lid plate
-lid_lip_h      = height_extra - 0.1;   // mm, how far the lip goes down into the box (1.4): it stops just above the top of
-                           // the board, so it can run unbroken all the way round
+lid_lip_h      = 5;        // mm, how far the lip goes down into the box: unbroken all the way round on the outside
 lid_lip_t      = 1.2;      // mm, wall thickness of the lip
 lid_clear      = 0.1;      // mm per side between the lip and the inside wall (was 0.2; more = looser)
 lid_skirt_h    = 5;        // mm, how far the lip reaches down where there is room (front wall, the front part of the side
@@ -153,9 +153,9 @@ $fa = 1;
 $fs = 0.4;
 
 // ---- box sizes, worked out from the board ----
-inner_w   = board_w + 2*board_clear;          // across (X): 28.8
+inner_w   = board_w + 2*board_clear;          // across (X): 30.0
 inner_l   = pin_space + board_pcb_t + comp_space;   // front to back (Y): 23.0
-box_w     = inner_w + 2*box_wall;             // 31.8
+box_w     = inner_w + 2*box_wall;             // 33.0
 box_l     = inner_l + 2*box_wall;             // 26.0
 box_h     = box_wall + board_l + height_extra;   // 67.0: the top of the board sits 1.5 mm below the rim
 usb_x     = box_w/2 + (usb_port == "left" ? usb_port_dx : -usb_port_dx);   // X of the open USB-C port (left/right seen from the back)
@@ -343,18 +343,6 @@ module slot_blocks() {
   bw = min(front_bar_w, box_w - 2*hx);   // never wider than the gap between the pin headers
   translate([box_w/2 - bw/2, pcb_y - slot_clear - front_bar_t + front_bar_press, -z_hdr*1.5 + 0.01]) cube([bw, front_bar_t, z_hdr*1.5]);
 }
-// the deeper parts of the lip, only where they keep clear of the board edges, the pin headers and the module
-module lid_skirt() {
-  x0 = box_wall + lid_clear;   y0 = box_wall + lid_clear;   t = lid_lip_t;   h = lid_skirt_h;
-  yb = box_l - box_wall - lid_clear - t;              // inner face of the back lip
-  side_l = pcb_y - 0.5 - y0;                          // side walls: from the front up to 0.5 mm before the board
-  corner_w = box_w/2 - 9 - 0.5 - x0;                  // back corners: from the side wall to 0.5 mm before the module
-  translate([x0, y0, -h]) cube([box_w - 2*x0, t, h]);                          // front wall, full width
-  for (sx = [0, 1]) {
-    translate([sx == 0 ? x0 : box_w - x0 - t, y0, -h]) cube([t, side_l, h]);   // side walls, front part
-    translate([sx == 0 ? x0 : box_w - x0 - corner_w, yb, -h]) cube([corner_w, t, h]);   // back corners beside the module
-  }
-}
 module box_lid() {
   lip_w = inner_w - 2*lid_clear;
   lip_l = inner_l - 2*lid_clear;
@@ -370,8 +358,12 @@ module box_lid() {
           translate([lid_lip_t, lid_lip_t, -1]) cube([lip_w - 2*lid_lip_t, lip_l - 2*lid_lip_t, lid_lip_h + 2]);
         }
       slot_blocks();
-      lid_skirt();
     }
+    // notch on the inside of each side lip where the board's top edge passes (the outside of the lip stays whole):
+    // it holds the board edge with 0.1 mm to spare and leaves 0.8 mm of lip outside it
+    for (sx = [0, 1])
+      translate([sx == 0 ? box_wall + board_clear - 0.1 : box_w - box_wall - board_clear + 0.1 - 2, pcb_y - slot_clear, -lid_lip_h - 1])
+        cube([2, board_pcb_t + 2*slot_clear, lid_lip_h + 1]);
   }
 }
 lid_side_gap = 20;
@@ -387,7 +379,8 @@ module board_model() {   // box coordinates
       translate([px - 1.25, -header_t, hz0]) cube([2.5, header_t, pin_count * 2.54]);                     // pin header
       for (i = [0 : pin_count - 1]) translate([px - 0.32, -header_t - 6, hz0 + 1.27 + i*2.54 - 0.32]) cube([0.64, 6, 0.64]);
     }
-    translate([(board_w - 18)/2, board_pcb_t, board_l - 25.5]) cube([18, 3.2, 25.5]);                     // WROOM module
+    translate([(board_w - 18)/2, board_pcb_t, board_l - 25.5]) cube([18, 3.2, 19.2]);                     // WROOM module, metal shield
+    translate([(board_w - 18)/2, board_pcb_t, board_l - 6.3]) cube([18, 0.8, 6.3]);                       // WROOM module, antenna end (bare PCB)
     for (ux = [board_w/2 - 4.8, board_w/2 + 4.8]) translate([ux - 4.5, board_pcb_t, -0.3]) cube([9, 3.3, 7.5]);   // two USB-C ports
     translate([1.3, board_pcb_t + 1.6, 1]) cube([3.5, 1.5, 5]);   translate([board_w - 4.8, board_pcb_t + 1.6, 1]) cube([3.5, 1.5, 5]);   // BOOT and RST (sketch)
     translate([(board_w - 5)/2, board_pcb_t, 10]) cube([5, 1.6, 5]);                                      // RGB LED
