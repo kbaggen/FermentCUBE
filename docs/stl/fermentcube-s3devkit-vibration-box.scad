@@ -130,17 +130,10 @@ header_free    = 7.5;      // mm, from the antenna end (top) of the board down t
 
 // the board now sits only 3 mm from the back wall, so the back wall gets two small cut-outs for the USB-C end:
 usb_pocket     = true;     // false = no cut-outs
-usb_pocket_w   = 26;       // mm, width of the pocket (covers the two USB-C ports and the BOOT / RST buttons)
+usb_pocket_w   = 22;       // mm, width of both cut-outs (covers the two USB-C ports)
 usb_pocket_h   = 9;        // mm, height of the pocket above the floor (the USB-C sockets are about 7.5 mm long)
 usb_pocket_d   = 0.8;      // mm, how deep the pocket goes into the back wall (0.7 mm wall left): room for the 3.3 mm sockets
                            // plus a slot through the back wall at floor level, so the USB-C plug fits up through the floor
-
-// only one USB-C port is open from below, so nobody plugs into the wrong one
-usb_port       = "left";   // "left" or "right": the port to keep open, seen from the BACK of the box (component side of the board,
-                           // where the USB / COM labels are printed)
-usb_port_dx    = 4.8;      // mm, from the middle of the board to the middle of each USB-C port (measure yours)
-module_pocket_h = 29;      // mm, from the rim down: pocket 0.8 mm deep and 20 mm wide behind the 25.5 mm long module
-usb_open_w     = 13;       // mm, width of the opening (a USB-C plug body is about 12.4 mm wide)
 
 // thin "light window" in the back wall, in front of the LEDs (near the USB end, at the bottom)
 led_window     = true;     // false = full-thickness back wall
@@ -158,7 +151,6 @@ inner_l   = pin_space + board_pcb_t + comp_space;   // front to back (Y): 23.0
 box_w     = inner_w + 2*box_wall;             // 31.8
 box_l     = inner_l + 2*box_wall;             // 26.0
 box_h     = box_wall + board_l + height_extra;   // 67.0: the top of the board sits 1.5 mm below the rim
-usb_x     = box_w/2 + (usb_port == "left" ? usb_port_dx : -usb_port_dx);   // X of the open USB-C port (left/right seen from the back)
 pcb_y     = box_wall + pin_space;             // front face of the board, from the outside of the front wall
 arm_lift  = box_h - 39;                       // the arm and airlock cap move up so their tops line up with the top of the box
 
@@ -222,21 +214,15 @@ module tower() {   // box coordinates: front left bottom corner = 0,0,0
   difference() {
     cube([box_w, box_l, box_h]);
     translate([box_wall, box_wall, box_wall]) cube([inner_w, inner_l, box_h]);
-    // opening in the floor under ONE USB-C port only (usb_port), from the front face of the board out through the back wall,
-    // so only that port can take a cable; the other port is covered by the floor
-    translate([usb_x - usb_open_w/2, pcb_y - 0.1, -1]) cube([usb_open_w, box_l, box_wall + 1.01]);
+    // open floor under the USB-C ports, between the two ledges, from the front face of the board to the back wall
+    translate([box_wall + ledge_w, pcb_y - 0.1, -1]) cube([inner_w - 2*ledge_w, board_pcb_t + comp_space + 0.1, box_wall + 1.01]);
     // round notch at the bottom of the front wall, as on the DevKit V1 and vibration boxes
     translate([box_w/2, 1, -3]) cylinder(d = 15, h = 10, center = true);
-    // shallow recess in the floor under both USB-C sockets (their metal shells stick out a little below the board edge);
-    // 0.7 mm of floor is left, so only the opening below still takes a cable
-    translate([box_w/2 - usb_pocket_w/2, pcb_y - 0.1, box_wall - usb_pocket_d]) cube([usb_pocket_w, box_l, usb_pocket_d + 0.01]);
     // pocket behind the USB-C sockets, and a slot through the back wall at floor level for the plug
     if (usb_pocket) {
       translate([box_w/2 - usb_pocket_w/2, box_l - box_wall - 1, box_wall - 0.01]) cube([usb_pocket_w, 1 + usb_pocket_d, usb_pocket_h + 0.01]);
+      translate([box_w/2 - usb_pocket_w/2, pcb_y - 0.1, -1]) cube([usb_pocket_w, box_l, box_wall + 1]);
     }
-    // pocket in the back wall behind the WROOM module at the top of the board (the module is about 3.2 mm thick,
-    // the room behind the board only 3 mm), open to the top
-    translate([box_w/2 - 10, box_l - box_wall - 1, box_h - module_pocket_h]) cube([20, 1 + usb_pocket_d, module_pocket_h + 1]);
     // light window: cut from the inside, so the outside stays smooth
     if (led_window)
       translate([box_w/2 - led_window_w/2, box_l - box_wall - 1, box_wall + led_window_z])
@@ -254,14 +240,13 @@ if (part == "all" || part == "box" || part == "assembly") color(BOX_COLOR) trans
 
 // ================= airlock cap (from the FermentCUBE vibration box) =================
 $fn=60;
-cap_outer_d = 24.4; // mm, outside diameter of the airlock cap: 0.8 mm wall around the 22.8 mm inside (was 24 = 0.6 mm wall)
 cap_tab_r = 4;   // mm, radius of the three round tabs inside the airlock cap
 cap_pin_r = 1.0; // mm, radius of the three thin pins inside the cap (was 0.8)
 cap_pin_h = 20;  // mm, length of those pins (was 19; 20 = all the way up to the inside of the cap top)
 module airlock_cap_small () {
   union () {
     difference () {
-      cylinder(r=cap_outer_d/2, h=22);
+      cylinder(r=24/2, h=22);
       cylinder(r=22.8/2, h=20);
     }
     // three thin pins along the inside wall that grip the airlock, 25 % bigger: r 0.8 -> 1.0 and up to the ceiling of the cap (19 -> 20 mm)
@@ -269,7 +254,7 @@ module airlock_cap_small () {
     // three round tabs inside the cap, trimmed so they never stick out of the cap
     intersection() {
       for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 8, 18]) cylinder(r = cap_tab_r, h=2.5);
-      cylinder(r = cap_outer_d/2, h = 22);
+      cylinder(r = 24/2, h = 22);
     }
     cylinder(r=15.5/2, h=22);
   }
@@ -380,12 +365,11 @@ if (part == "lid") translate([0, 0, lid_t]) rotate([180, 0, 0]) translate([0, -b
 
 // ================= ESP32-S3 DevKitC-1 model (to check the fit, not printed) =================
 module board_model() {   // box coordinates
-  hz0 = board_l - header_free - pin_count * 2.54;   // the pin headers end header_free below the top of the board
   translate([box_wall + board_clear, pcb_y, box_wall]) {
     cube([board_w, board_pcb_t, board_l]);                                                                // board
     for (px = [pin_in, board_w - pin_in]) {
-      translate([px - 1.25, -header_t, hz0]) cube([2.5, header_t, pin_count * 2.54]);                     // pin header
-      for (i = [0 : pin_count - 1]) translate([px - 0.32, -header_t - 6, hz0 + 1.27 + i*2.54 - 0.32]) cube([0.64, 6, 0.64]);
+      translate([px - 1.25, -header_t, 0.3]) cube([2.5, header_t, pin_count * 2.54]);                     // pin header
+      for (i = [0 : pin_count - 1]) translate([px - 0.32, -header_t - 6, 0.3 + 1.27 + i*2.54 - 0.32]) cube([0.64, 6, 0.64]);
     }
     translate([(board_w - 18)/2, board_pcb_t, board_l - 25.5]) cube([18, 3.2, 25.5]);                     // WROOM module
     for (ux = [board_w/2 - 4.8, board_w/2 + 4.8]) translate([ux - 4.5, board_pcb_t, -0.3]) cube([9, 3.3, 7.5]);   // two USB-C ports
