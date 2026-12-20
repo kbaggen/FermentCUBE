@@ -116,7 +116,7 @@ lid_lip_h      = 5;        // mm, how far the lip goes down into the box, unbrok
 lid_lip_t      = 1.1;      // mm, wall thickness of the lip
 lid_rebate     = 0.9;      // mm, the top 5 mm of the box walls are this much thinner on the inside (0.6 mm wall left),
                            // so the lip sits in this step and clears the board edges and the module
-lid_clear      = 0.1;      // mm per side between the lip and the inside wall (was 0.2; more = looser)
+lid_clear      = 0.2;      // mm per side between the lip and the inside wall (more = looser)
 slot_block_w   = 4.5;      // mm, width of the blocks under the lid that hold the top corners of the board (was 3: now
                            // they reach in beside the module, which leaves about 5 mm free at each edge of the 28 mm board)
 slot_block_h   = 13;       // mm, depth of the board slot cut under the lid (covers the longest part)
