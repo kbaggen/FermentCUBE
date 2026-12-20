@@ -112,12 +112,11 @@ jaw_h          = 1.2;      // mm, height of those jaws (low, so they stay below 
 
 // lid
 lid_t          = 2;        // mm, thickness of the lid plate
-lid_lip_h      = height_extra - 0.1;   // mm, how far the lip goes down into the box (1.4): it stops just above the top of
-                           // the board, so it can run unbroken all the way round
-lid_lip_t      = 1.2;      // mm, wall thickness of the lip
+lid_lip_h      = 5;        // mm, how far the lip goes down into the box, unbroken all the way round
+lid_lip_t      = 1.1;      // mm, wall thickness of the lip
+lid_rebate     = 0.9;      // mm, the top 5 mm of the box walls are this much thinner on the inside (0.6 mm wall left),
+                           // so the lip sits in this step and clears the board edges and the module
 lid_clear      = 0.1;      // mm per side between the lip and the inside wall (was 0.2; more = looser)
-lid_skirt_h    = 5;        // mm, how far the lip reaches down where there is room (front wall, the front part of the side
-                           // walls and the two back corners); beside the board edges and the module it stays lid_lip_h
 slot_block_w   = 4.5;      // mm, width of the blocks under the lid that hold the top corners of the board (was 3: now
                            // they reach in beside the module, which leaves about 5 mm free at each edge of the 28 mm board)
 slot_block_h   = 13;       // mm, depth of the board slot cut under the lid (covers the longest part)
@@ -237,6 +236,8 @@ module tower() {   // box coordinates: front left bottom corner = 0,0,0
     // pocket in the back wall behind the WROOM module at the top of the board (the module is about 3.2 mm thick,
     // the room behind the board only 3 mm), open to the top
     translate([box_w/2 - 10, box_l - box_wall - 1, box_h - module_pocket_h]) cube([20, 1 + usb_pocket_d, module_pocket_h + 1]);
+    // step on the inside of the top of all four walls, for the lid's lip
+    translate([box_wall - lid_rebate, box_wall - lid_rebate, box_h - lid_lip_h - 0.2]) cube([inner_w + 2*lid_rebate, inner_l + 2*lid_rebate, lid_lip_h + 1]);
     // light window: cut from the inside, so the outside stays smooth
     if (led_window)
       translate([box_w/2 - led_window_w/2, box_l - box_wall - 1, box_wall + led_window_z])
@@ -343,34 +344,21 @@ module slot_blocks() {
   bw = min(front_bar_w, box_w - 2*hx);   // never wider than the gap between the pin headers
   translate([box_w/2 - bw/2, pcb_y - slot_clear - front_bar_t + front_bar_press, -z_hdr*1.5 + 0.01]) cube([bw, front_bar_t, z_hdr*1.5]);
 }
-// the deeper parts of the lip, only where they keep clear of the board edges, the pin headers and the module
-module lid_skirt() {
-  x0 = box_wall + lid_clear;   y0 = box_wall + lid_clear;   t = lid_lip_t;   h = lid_skirt_h;
-  yb = box_l - box_wall - lid_clear - t;              // inner face of the back lip
-  side_l = pcb_y - 0.5 - y0;                          // side walls: from the front up to 0.5 mm before the board
-  corner_w = box_w/2 - 9 - 0.5 - x0;                  // back corners: from the side wall to 0.5 mm before the module
-  translate([x0, y0, -h]) cube([box_w - 2*x0, t, h]);                          // front wall, full width
-  for (sx = [0, 1]) {
-    translate([sx == 0 ? x0 : box_w - x0 - t, y0, -h]) cube([t, side_l, h]);   // side walls, front part
-    translate([sx == 0 ? x0 : box_w - x0 - corner_w, yb, -h]) cube([corner_w, t, h]);   // back corners beside the module
-  }
-}
 module box_lid() {
-  lip_w = inner_w - 2*lid_clear;
-  lip_l = inner_l - 2*lid_clear;
+  lip_w = inner_w + 2*lid_rebate - 2*lid_clear;
+  lip_l = inner_l + 2*lid_rebate - 2*lid_clear;
   for (sx = [0, 1])   // small rib in each slot that presses down on the top edge of the board
     translate([sx == 0 ? box_wall + lid_clear : box_w - box_wall - lid_clear - slot_block_w, pcb_y - slot_clear, -lid_press])
       cube([slot_block_w, board_pcb_t + 2*slot_clear, lid_press + 0.01]);
   difference() {
     union() {
       cube([box_w, box_l, lid_t]);
-      translate([box_wall + lid_clear, box_wall + lid_clear, -lid_lip_h])
+      translate([box_wall - lid_rebate + lid_clear, box_wall - lid_rebate + lid_clear, -lid_lip_h])
         difference() {
           cube([lip_w, lip_l, lid_lip_h]);
           translate([lid_lip_t, lid_lip_t, -1]) cube([lip_w - 2*lid_lip_t, lip_l - 2*lid_lip_t, lid_lip_h + 2]);
         }
       slot_blocks();
-      lid_skirt();
     }
   }
 }
@@ -387,7 +375,8 @@ module board_model() {   // box coordinates
       translate([px - 1.25, -header_t, hz0]) cube([2.5, header_t, pin_count * 2.54]);                     // pin header
       for (i = [0 : pin_count - 1]) translate([px - 0.32, -header_t - 6, hz0 + 1.27 + i*2.54 - 0.32]) cube([0.64, 6, 0.64]);
     }
-    translate([(board_w - 18)/2, board_pcb_t, board_l - 25.5]) cube([18, 3.2, 25.5]);                     // WROOM module
+    translate([(board_w - 18)/2, board_pcb_t, board_l - 25.5]) cube([18, 3.2, 19.2]);                     // WROOM module, metal shield
+    translate([(board_w - 18)/2, board_pcb_t, board_l - 6.3]) cube([18, 0.8, 6.3]);                       // WROOM module, antenna end (bare PCB)
     for (ux = [board_w/2 - 4.8, board_w/2 + 4.8]) translate([ux - 4.5, board_pcb_t, -0.3]) cube([9, 3.3, 7.5]);   // two USB-C ports
     translate([1.3, board_pcb_t + 1.6, 1]) cube([3.5, 1.5, 5]);   translate([board_w - 4.8, board_pcb_t + 1.6, 1]) cube([3.5, 1.5, 5]);   // BOOT and RST (sketch)
     translate([(board_w - 5)/2, board_pcb_t, 10]) cube([5, 1.6, 5]);                                      // RGB LED
