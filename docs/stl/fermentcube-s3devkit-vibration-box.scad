@@ -92,17 +92,18 @@ header_t       = 2.5;      // mm, black plastic of the pin headers on the pin si
 slot_clear     = 0.1;      // mm per side in the slots that grip the board (0.05 = tighter, 0.15 = looser)
 lid_press      = 0;        // mm, small ribs under the lid that press down on the top edge of the board (0 = off)
 box_wall       = 1.5;      // mm, wall thickness (walls and floor)
-box_depth      = 30;       // mm, outside depth of the box, front to back
-comp_space     = 5;        // mm, room between the board and the back wall: the module and USB-C ports are about 3.3 mm tall,
+box_depth      = 26;       // mm, outside depth of the box, front to back (was 30: 2 mm less behind the board, 2 mm less in front)
+comp_space     = 3;        // mm, (was 5) room between the board and the back wall: the module and USB-C ports are about 3.3 mm tall,
                            // and the USB-C plug body (about 6.5 mm thick) needs this room where it comes up through the floor
-pin_space      = box_depth - 2*box_wall - board_pcb_t - comp_space;   // mm, room in front of the board for headers, pins, plugs and the MPU6050 (20.4 mm)
+pin_space      = box_depth - 2*box_wall - board_pcb_t - comp_space;   // mm, room in front of the board for headers, pins, plugs and the MPU6050 (18.4 mm, was 20.4)
 
 // The bottom edge of the board rests on two narrow ledges at the side walls (the floor between them is open
 // for the USB-C plug). A low rib in front of the board (between the two pin rows) and two thin jaws behind its
 // outer edges keep the bottom in place; the lid grips the top edge.
-front_rib_w    = 12;       // mm, width of the rib in front of the bottom edge (stays clear of the pin headers)
+front_rib_w    = 18;       // mm, width of the rib in front of the bottom edge (was 12; stays clear of the pin headers)
 front_rib_t    = 1.2;      // mm, thickness of that rib
-front_rib_h    = 3;        // mm, height of that rib
+front_rib_h    = 20;       // mm, height of that rib (was 3)
+front_rib_gap  = 0;        // mm, gap between the rib and the front face of the board (was 0.1)
 
 ledge_w        = 1.2;      // mm, width of the ledges the board stands on (from the side wall in: 0.4 gap + 0.8 mm of board)
 jaw_t          = 1.0;      // mm, thickness of the jaws behind the board's outer edges
@@ -111,11 +112,33 @@ jaw_h          = 1.2;      // mm, height of those jaws (low, so they stay below 
 
 // lid
 lid_t          = 2;        // mm, thickness of the lid plate
-lid_lip_h      = 3;        // mm, how far the lip goes down into the box
+lid_lip_h      = height_extra - 0.1;   // mm, how far the lip goes down into the box (1.4): it stops just above the top of
+                           // the board, so it can run unbroken all the way round
 lid_lip_t      = 1.2;      // mm, wall thickness of the lip
 lid_clear      = 0.2;      // mm per side between the lip and the inside wall (more = looser)
-slot_block_w   = 3;        // mm, width of the blocks under the lid that hold the top corners of the board
-slot_block_h   = 4;        // mm, height of those blocks
+slot_block_w   = 4.5;      // mm, width of the blocks under the lid that hold the top corners of the board (was 3: now
+                           // they reach in beside the module, which leaves about 5 mm free at each edge of the 28 mm board)
+slot_block_h   = 13;       // mm, depth of the board slot cut under the lid (covers the longest part)
+back_block_h   = 12;       // mm, how far the two back blocks beside the module reach down from the lid (was 24)
+front_bar_t    = 1.5;      // mm, thickness of the front bar on the pin side
+front_bar_press = 0.2;     // mm, the bar is moved this much towards the board (from 0.1 mm gap to 0.1 mm press)
+front_bar_w    = 15;       // mm, width of that bar, in the middle
+header_free    = 7.5;      // mm, from the antenna end (top) of the board down to the first pin of the headers (9 mm from the lid):
+                           // the front part of each block stops just above them
+
+// the board now sits only 3 mm from the back wall, so the back wall gets two small cut-outs for the USB-C end:
+usb_pocket     = true;     // false = no cut-outs
+usb_pocket_w   = 26;       // mm, width of the pocket (covers the two USB-C ports and the BOOT / RST buttons)
+usb_pocket_h   = 9;        // mm, height of the pocket above the floor (the USB-C sockets are about 7.5 mm long)
+usb_pocket_d   = 0.8;      // mm, how deep the pocket goes into the back wall (0.7 mm wall left): room for the 3.3 mm sockets
+                           // plus a slot through the back wall at floor level, so the USB-C plug fits up through the floor
+
+// only one USB-C port is open from below, so nobody plugs into the wrong one
+usb_port       = "left";   // "left" or "right": the port to keep open, seen from the BACK of the box (component side of the board,
+                           // where the USB / COM labels are printed)
+usb_port_dx    = 4.8;      // mm, from the middle of the board to the middle of each USB-C port (measure yours)
+module_pocket_h = 29;      // mm, from the rim down: pocket 0.8 mm deep and 20 mm wide behind the 25.5 mm long module
+usb_open_w     = 13;       // mm, width of the opening (a USB-C plug body is about 12.4 mm wide)
 
 // thin "light window" in the back wall, in front of the LEDs (near the USB end, at the bottom)
 led_window     = true;     // false = full-thickness back wall
@@ -129,10 +152,11 @@ $fs = 0.4;
 
 // ---- box sizes, worked out from the board ----
 inner_w   = board_w + 2*board_clear;          // across (X): 28.8
-inner_l   = pin_space + board_pcb_t + comp_space;   // front to back (Y): 27.0
+inner_l   = pin_space + board_pcb_t + comp_space;   // front to back (Y): 23.0
 box_w     = inner_w + 2*box_wall;             // 31.8
-box_l     = inner_l + 2*box_wall;             // 30.0
+box_l     = inner_l + 2*box_wall;             // 26.0
 box_h     = box_wall + board_l + height_extra;   // 67.0: the top of the board sits 1.5 mm below the rim
+usb_x     = box_w/2 + (usb_port == "left" ? usb_port_dx : -usb_port_dx);   // X of the open USB-C port (left/right seen from the back)
 pcb_y     = box_wall + pin_space;             // front face of the board, from the outside of the front wall
 arm_lift  = box_h - 39;                       // the arm and airlock cap move up so their tops line up with the top of the box
 
@@ -196,10 +220,21 @@ module tower() {   // box coordinates: front left bottom corner = 0,0,0
   difference() {
     cube([box_w, box_l, box_h]);
     translate([box_wall, box_wall, box_wall]) cube([inner_w, inner_l, box_h]);
-    // open floor under the USB-C ports, between the two ledges, from the front face of the board to the back wall
-    translate([box_wall + ledge_w, pcb_y - 0.1, -1]) cube([inner_w - 2*ledge_w, board_pcb_t + comp_space + 0.1, box_wall + 1.01]);
+    // opening in the floor under ONE USB-C port only (usb_port), from the front face of the board out through the back wall,
+    // so only that port can take a cable; the other port is covered by the floor
+    translate([usb_x - usb_open_w/2, pcb_y - 0.1, -1]) cube([usb_open_w, box_l, box_wall + 1.01]);
     // round notch at the bottom of the front wall, as on the DevKit V1 and vibration boxes
     translate([box_w/2, 1, -3]) cylinder(d = 15, h = 10, center = true);
+    // shallow recess in the floor under both USB-C sockets (their metal shells stick out a little below the board edge);
+    // 0.7 mm of floor is left, so only the opening below still takes a cable
+    translate([box_w/2 - usb_pocket_w/2, pcb_y - 0.1, box_wall - usb_pocket_d]) cube([usb_pocket_w, box_l, usb_pocket_d + 0.01]);
+    // pocket behind the USB-C sockets, and a slot through the back wall at floor level for the plug
+    if (usb_pocket) {
+      translate([box_w/2 - usb_pocket_w/2, box_l - box_wall - 1, box_wall - 0.01]) cube([usb_pocket_w, 1 + usb_pocket_d, usb_pocket_h + 0.01]);
+    }
+    // pocket in the back wall behind the WROOM module at the top of the board (the module is about 3.2 mm thick,
+    // the room behind the board only 3 mm), open to the top
+    translate([box_w/2 - 10, box_l - box_wall - 1, box_h - module_pocket_h]) cube([20, 1 + usb_pocket_d, module_pocket_h + 1]);
     // light window: cut from the inside, so the outside stays smooth
     if (led_window)
       translate([box_w/2 - led_window_w/2, box_l - box_wall - 1, box_wall + led_window_z])
@@ -208,7 +243,7 @@ module tower() {   // box coordinates: front left bottom corner = 0,0,0
     if (logo_on && logo_engraved) for (sd = [1, -1]) translate([box_w/2, 5, 31]) logo_placed(0.01, "all", sd);
   }
   // low rib in front of the bottom edge of the board, between the pin rows
-  translate([box_w/2 - front_rib_w/2, pcb_y - slot_clear - front_rib_t, box_wall - 0.01]) cube([front_rib_w, front_rib_t, front_rib_h + 0.01]);
+  translate([box_w/2 - front_rib_w/2, pcb_y - front_rib_gap - front_rib_t, box_wall - 0.01]) cube([front_rib_w, front_rib_t, front_rib_h + 0.01]);
   // two thin jaws behind the outer edges of the board, standing on the ledges
   for (sx = [0, 1])
     translate([sx == 0 ? box_wall : box_w - box_wall - ledge_w, pcb_y + board_pcb_t + slot_clear, box_wall - 0.01]) cube([ledge_w, jaw_t, jaw_h + 0.01]);
@@ -217,13 +252,14 @@ if (part == "all" || part == "box" || part == "assembly") color(BOX_COLOR) trans
 
 // ================= airlock cap (from the FermentCUBE vibration box) =================
 $fn=60;
+cap_outer_d = 24.4; // mm, outside diameter of the airlock cap: 0.8 mm wall around the 22.8 mm inside (was 24 = 0.6 mm wall)
 cap_tab_r = 4;   // mm, radius of the three round tabs inside the airlock cap
 cap_pin_r = 1.0; // mm, radius of the three thin pins inside the cap (was 0.8)
 cap_pin_h = 20;  // mm, length of those pins (was 19; 20 = all the way up to the inside of the cap top)
 module airlock_cap_small () {
   union () {
     difference () {
-      cylinder(r=24/2, h=22);
+      cylinder(r=cap_outer_d/2, h=22);
       cylinder(r=22.8/2, h=20);
     }
     // three thin pins along the inside wall that grip the airlock, 25 % bigger: r 0.8 -> 1.0 and up to the ceiling of the cap (19 -> 20 mm)
@@ -231,7 +267,7 @@ module airlock_cap_small () {
     // three round tabs inside the cap, trimmed so they never stick out of the cap
     intersection() {
       for ( i = [0 : 2] ) rotate( i * 360 / 3, [0, 0, 1]) translate([0, 8, 18]) cylinder(r = cap_tab_r, h=2.5);
-      cylinder(r = 24/2, h = 22);
+      cylinder(r = cap_outer_d/2, h = 22);
     }
     cylinder(r=15.5/2, h=22);
   }
@@ -293,6 +329,18 @@ if (part == "body") {   // box without the logo, for a multi-colour print
 // ================= lid =================
 // A flat plate with a lip that drops into the top of the box. Two blocks under it hold the top corners of
 // the board (the antenna end: no pins there, and the module leaves the outer 3.7 mm free).
+// the parts under the lid that hold the top of the board:
+//  - one front bar (pin side) in the middle, between the pin headers: front_bar_w wide, reaching 50 % further down
+//    than the first pins
+module slot_blocks() {
+  x0     = box_wall + lid_clear;                          // the blocks start at the side wall
+  hx     = box_wall + board_clear + pin_in + 1.27 + 0.15; // first X clear of the header plastic, from the side wall
+  z_hdr  = height_extra + header_free - 0.5;              // depth under the lid where the pin headers start
+  back_d = box_l - box_wall - lid_clear - (pcb_y + board_pcb_t + slot_clear);   // back blocks fill the room to the back wall
+  // (the two back blocks beside the module are gone: the module itself rests against the back wall)
+  bw = min(front_bar_w, box_w - 2*hx);   // never wider than the gap between the pin headers
+  translate([box_w/2 - bw/2, pcb_y - slot_clear - front_bar_t + front_bar_press, -z_hdr*1.5 + 0.01]) cube([bw, front_bar_t, z_hdr*1.5]);
+}
 module box_lid() {
   lip_w = inner_w - 2*lid_clear;
   lip_l = inner_l - 2*lid_clear;
@@ -306,15 +354,9 @@ module box_lid() {
         difference() {
           cube([lip_w, lip_l, lid_lip_h]);
           translate([lid_lip_t, lid_lip_t, -1]) cube([lip_w - 2*lid_lip_t, lip_l - 2*lid_lip_t, lid_lip_h + 2]);
-          // gap in the back lip where the module sits close to the back wall
-          translate([lip_w/2 - 10, lip_l - lid_lip_t - 1, -1]) cube([20, lid_lip_t + 2, lid_lip_h + 2]);
         }
-      for (sx = [0, 1])
-        translate([sx == 0 ? box_wall + lid_clear : box_w - box_wall - lid_clear - slot_block_w, pcb_y - slot_clear - 1.5, -slot_block_h + 0.01])
-          cube([slot_block_w, board_pcb_t + 2*slot_clear + 3, slot_block_h]);
+      slot_blocks();
     }
-    // slot through the lip and the blocks where the top edge of the board goes
-    translate([-1, pcb_y - slot_clear, -slot_block_h - 1]) cube([box_w + 2, board_pcb_t + 2*slot_clear, slot_block_h + 1]);
   }
 }
 lid_side_gap = 20;
@@ -323,11 +365,12 @@ if (part == "lid") translate([0, 0, lid_t]) rotate([180, 0, 0]) translate([0, -b
 
 // ================= ESP32-S3 DevKitC-1 model (to check the fit, not printed) =================
 module board_model() {   // box coordinates
+  hz0 = board_l - header_free - pin_count * 2.54;   // the pin headers end header_free below the top of the board
   translate([box_wall + board_clear, pcb_y, box_wall]) {
     cube([board_w, board_pcb_t, board_l]);                                                                // board
     for (px = [pin_in, board_w - pin_in]) {
-      translate([px - 1.25, -header_t, 0.3]) cube([2.5, header_t, pin_count * 2.54]);                     // pin header
-      for (i = [0 : pin_count - 1]) translate([px - 0.32, -header_t - 6, 0.3 + 1.27 + i*2.54 - 0.32]) cube([0.64, 6, 0.64]);
+      translate([px - 1.25, -header_t, hz0]) cube([2.5, header_t, pin_count * 2.54]);                     // pin header
+      for (i = [0 : pin_count - 1]) translate([px - 0.32, -header_t - 6, hz0 + 1.27 + i*2.54 - 0.32]) cube([0.64, 6, 0.64]);
     }
     translate([(board_w - 18)/2, board_pcb_t, board_l - 25.5]) cube([18, 3.2, 25.5]);                     // WROOM module
     for (ux = [board_w/2 - 4.8, board_w/2 + 4.8]) translate([ux - 4.5, board_pcb_t, -0.3]) cube([9, 3.3, 7.5]);   // two USB-C ports
@@ -352,5 +395,5 @@ if (part == "cut") intersection() {
 }
 
 // ================= fit test: only the bottom of the tower, to check the board before printing it all =================
-fit_test_h = 16;   // mm
+fit_test_h = 22;   // mm (was 16: now tall enough to show the whole 20 mm rib)
 if (part == "fit_test") intersection() { translate([-box_w/2, -5, -31]) tower(); translate([-50, -50, -31 - 1]) cube([100, 100, fit_test_h + 1]); }
