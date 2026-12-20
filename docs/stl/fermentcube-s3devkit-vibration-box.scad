@@ -115,7 +115,9 @@ lid_t          = 2;        // mm, thickness of the lid plate
 lid_lip_h      = height_extra - 0.1;   // mm, how far the lip goes down into the box (1.4): it stops just above the top of
                            // the board, so it can run unbroken all the way round
 lid_lip_t      = 1.2;      // mm, wall thickness of the lip
-lid_clear      = 0.2;      // mm per side between the lip and the inside wall (more = looser)
+lid_clear      = 0.1;      // mm per side between the lip and the inside wall (was 0.2; more = looser)
+lid_skirt_h    = 5;        // mm, how far the lip reaches down where there is room (front wall, the front part of the side
+                           // walls and the two back corners); beside the board edges and the module it stays lid_lip_h
 slot_block_w   = 4.5;      // mm, width of the blocks under the lid that hold the top corners of the board (was 3: now
                            // they reach in beside the module, which leaves about 5 mm free at each edge of the 28 mm board)
 slot_block_h   = 13;       // mm, depth of the board slot cut under the lid (covers the longest part)
@@ -341,6 +343,18 @@ module slot_blocks() {
   bw = min(front_bar_w, box_w - 2*hx);   // never wider than the gap between the pin headers
   translate([box_w/2 - bw/2, pcb_y - slot_clear - front_bar_t + front_bar_press, -z_hdr*1.5 + 0.01]) cube([bw, front_bar_t, z_hdr*1.5]);
 }
+// the deeper parts of the lip, only where they keep clear of the board edges, the pin headers and the module
+module lid_skirt() {
+  x0 = box_wall + lid_clear;   y0 = box_wall + lid_clear;   t = lid_lip_t;   h = lid_skirt_h;
+  yb = box_l - box_wall - lid_clear - t;              // inner face of the back lip
+  side_l = pcb_y - 0.5 - y0;                          // side walls: from the front up to 0.5 mm before the board
+  corner_w = box_w/2 - 9 - 0.5 - x0;                  // back corners: from the side wall to 0.5 mm before the module
+  translate([x0, y0, -h]) cube([box_w - 2*x0, t, h]);                          // front wall, full width
+  for (sx = [0, 1]) {
+    translate([sx == 0 ? x0 : box_w - x0 - t, y0, -h]) cube([t, side_l, h]);   // side walls, front part
+    translate([sx == 0 ? x0 : box_w - x0 - corner_w, yb, -h]) cube([corner_w, t, h]);   // back corners beside the module
+  }
+}
 module box_lid() {
   lip_w = inner_w - 2*lid_clear;
   lip_l = inner_l - 2*lid_clear;
@@ -356,6 +370,7 @@ module box_lid() {
           translate([lid_lip_t, lid_lip_t, -1]) cube([lip_w - 2*lid_lip_t, lip_l - 2*lid_lip_t, lid_lip_h + 2]);
         }
       slot_blocks();
+      lid_skirt();
     }
   }
 }
