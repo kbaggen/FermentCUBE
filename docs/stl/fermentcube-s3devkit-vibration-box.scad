@@ -112,8 +112,7 @@ jaw_h          = 1.2;      // mm, height of those jaws (low, so they stay below 
 
 // lid
 lid_t          = 2;        // mm, thickness of the lid plate
-lid_lip_h      = height_extra - 0.1;   // mm, how far the lip goes down into the box (1.4): it stops just above the top of
-                           // the board, so it can run unbroken all the way round
+lid_lip_h      = 8.3;      // mm, how far the lip goes down into the box: unbroken all the way round (5 mm + 66 %)
 lid_lip_t      = 1.2;      // mm, wall thickness of the lip
 lid_clear      = 0.1;      // mm per side between the lip and the inside wall (was 0.2; more = looser)
 lid_skirt_h    = 5;        // mm, how far the lip reaches down where there is room (front wall, the front part of the side
@@ -356,7 +355,6 @@ module box_lid() {
           translate([lid_lip_t, lid_lip_t, -1]) cube([lip_w - 2*lid_lip_t, lip_l - 2*lid_lip_t, lid_lip_h + 2]);
         }
       slot_blocks();
-      lid_skirt();
     }
   }
 }
