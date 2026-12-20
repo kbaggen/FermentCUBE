@@ -335,9 +335,10 @@ module lid_skirt() {
   side_l = pcb_y - 0.5 - y0;                          // side walls: from the front up to 0.5 mm before the board
   corner_w = box_w/2 - 9 - 0.5 - x0;                  // back corners: from the side wall to 0.5 mm before the module
   translate([x0, y0, -h]) cube([box_w - 2*x0, t, h]);                          // front wall, full width
+  translate([x0, yb, -h]) cube([box_w - 2*x0, t, h]);                          // back wall, full width (beside the thin antenna end of the module)
   for (sx = [0, 1]) {
     translate([sx == 0 ? x0 : box_w - x0 - t, y0, -h]) cube([t, side_l, h]);   // side walls, front part
-    translate([sx == 0 ? x0 : box_w - x0 - corner_w, yb, -h]) cube([corner_w, t, h]);   // back corners beside the module
+    // (back wall: see below, full width)
   }
 }
 module box_lid() {
