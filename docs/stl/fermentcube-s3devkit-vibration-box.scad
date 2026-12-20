@@ -115,7 +115,7 @@ jaw_h          = 1.2;      // mm, height of those jaws (low, so they stay below 
 lid_t          = 2;        // mm, thickness of the lid plate
 lid_lip_h      = 5;        // mm, how far the lip goes down into the box: unbroken all the way round on the outside
 lid_lip_t      = 1.2;      // mm, wall thickness of the lip
-lid_clear      = 0.2;      // mm per side between the lip and the inside wall (more = looser)
+lid_clear      = 0.1;      // mm per side between the lip and the inside wall (more = looser)
 lid_skirt_h    = 5;        // mm, how far the lip reaches down where there is room (front wall, the front part of the side
                            // walls and the two back corners); beside the board edges and the module it stays lid_lip_h
 slot_block_w   = 4.5;      // mm, width of the blocks under the lid that hold the top corners of the board (was 3: now
