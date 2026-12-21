@@ -327,16 +327,17 @@
       <tr><th>Function</th><th>ATOM S3R / S3 LCD</th><th>ESP32-S3 DevKitC-1</th></tr>
       <tr><td>Bubbles by</td><td>Built-in IMU (vibration)</td><td>MPU6050 gyro (vibration)</td></tr>
       <tr><td>MPU6050 gyro</td><td>Not needed</td><td>SDA <b>G18</b>, SCL <b>G17</b>, GND <b>G16</b>, VCC <b>G15</b></td></tr>
-      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G10</b> (through a 10 k&Omega; / 20 k&Omega; divider)</td></tr>
-      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G40</b></td></tr>
-      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td><b>G39</b> (for temp)</td></tr>
-      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td><b>G41</b> (for temp)</td></tr>
+      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G1</b> (straight to the pin, no divider)</td></tr>
+      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G14</b> (4.7 k&Omega; to 3V3)</td></tr>
+      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td>The board's <b>GND</b> pin (for temp)</td></tr>
+      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td>The board's <b>3V3</b> pin (for temp)</td></tr>
       <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td></tr>
     </table></div>
     <details>
       <summary>Wiring notes</summary>
       <ul>
-        <li><b>Pressure sensor:</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 45 PSI with a 72 PSI sensor.</li>
+        <li><b>Pressure sensor:</b> best on 5 V, and meant for the port. If a sensor does not work on 5 V, power it from 3V3 instead and set the factor for 3V3 (see the pressure sensor FAQ). The signal into the board must stay at or below 3.3 V, so on 5 V do not exceed 45 PSI with a 72 PSI sensor. On 3V3 the whole range is safe.</li>
+        <li><b>ESP32-S3 DevKitC-1 pressure pin:</b> the newest firmware uses G1. If your Pins page shows G10, set the pressure sensor to G1 there.</li>
         <li><b>Temperature probe:</b> use the shield version, which has the 4.7 kΩ resistor between data and 3V3 on its adapter board. With a bare probe, add that resistor yourself. The extra GND and 3V3 pins power the probe from the pins next to its data pin.</li>
         <li><b>Sound sensor:</b> the pins for the optional sound version are on <a href="sound.html">the sound version page</a>.</li>
       </ul>
@@ -423,11 +424,11 @@
           <summary>Pinout and wiring: ESP32-S3 DevKitC-1</summary>
         <a href="img/pinout-s3devkit.png" target="_blank" rel="noopener"><img src="img/pinout-s3devkit.png" alt="Pinout diagram for the ESP32-S3 DevKitC-1 with sound sensor, pressure sensor, temperature probe and MPU6050" loading="lazy"></a>
         <ul>
-          <li><b>Temperature probe:</b> data to G40, GND to G39, VCC to G41 (the shield version has the 4.7 k&Omega; resistor on board).</li>
+          <li><b>Temperature probe:</b> data to G14, GND and VCC from the board's own GND and 3V3 pins, with a 4.7 k&Omega; resistor between data and 3V3 (the shield version has the resistor on board).</li>
           <li><b>MPU6050 (optional):</b> SDA to G18, SCL to G17, GND to G16, VCC to G15.</li>
-          <li><b>Pressure sensor:</b> signal to G10 through a 10 k&Omega; / 20 k&Omega; divider, 5 V from the 5V pin.</li>
+          <li><b>Pressure sensor:</b> signal to G1, straight to the pin (no divider up to about 45 PSI with a 72 PSI sensor), power from the 5V pin, or from the 3V3 pin if it does not work on 5V. Set the factor for the supply you use.</li>
         </ul>
-        <p class="note">The RGB LED on the board blinks on each bubble, in the colour set on the settings page, and lights light purple while the logger scans for Tilt or RAPT and sends its data. Not tested on every board yet, so check the pins printed on your own board.</p>
+        <p class="note">The RGB LED on the board blinks on each bubble, in the colour set on the settings page, and glows light purple while the logger scans for Tilt or RAPT and sends its data. Not tested on every board yet, so check the pins printed on your own board.</p>
         <p class="note">The board has two USB-C ports, marked UART and USB. Use only the one marked <b>USB</b>, for flashing, power and the serial monitor.</p>
         <p class="note"><b>Boot mode:</b> if no port shows up, hold the <b>BOOT</b> button, press and release <b>RST</b>, then release <b>BOOT</b>. Then press Connect again.</p>
         </details>
@@ -501,7 +502,7 @@
       <div>
         <h3>Set up the logger</h3>
         <ol class="steps" style="margin-top:14px">
-          <li><b>Power on the logger.</b> With no WiFi saved, it opens its own WiFi network <i>FermentCUBE…</i> for about 6 minutes.</li>
+          <li><b>Power on the logger.</b> With no WiFi saved, it opens its own WiFi network <i>FermentCUBE…</i> for about 10 minutes. On the AtomS3 the display shows <i>WiFiPortal</i> while it is open.</li>
           <li><b>Join that network</b> on your phone or PC and enter your own WiFi name and password. If the page does not open by itself, go to <code>192.168.4.1</code>.</li>
           <li><b>Open <a href="http://fermentcube.local">http://fermentcube.local</a></b> (or the IP address your router shows). Give each logger its own name on the settings page.</li>
         </ol>
@@ -516,6 +517,7 @@
       </div>
     </div>
     <p class="note" style="margin-top:8px">The page asks for a login. The default is <b>admin / change_me</b>. Change it under <i>Web page login</i> at the bottom of the settings.</p>
+    <p class="note" style="margin-top:8px">After an <i>Erase device</i> install, the activity sensor starts at 1000 (sound). For the gyro version set it to 2–5. The pressure baseline and PSI factor start at 0, so enter the values for your sensor (see the pressure sensor FAQ below).</p>
   </div>
 </section>
 
@@ -539,13 +541,14 @@
         <summary>All settings explained</summary>
         <div class="tablewrap" style="margin-top:12px"><table>
           <tr><th>Section</th><th>What you set</th></tr>
-          <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor (<a href="sound.html">sound version</a>), 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
+          <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor (<a href="sound.html">sound version</a>), 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. <b>Outlier filter:</b> on replaces a sudden jump in bubbles per minute with the previous value, off sends every value. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
           <tr><td><b>Brewfather</b></td><td>The Custom Stream link, and your credentials (user ID and API key with <code>batches.read</code>) for the set temperature.</td></tr>
           <tr><td><b>eHydrometer</b></td><td>0 = logger alone. TILT colour (1–8), RAPT Pill MAC address (or 100), or iSPINDEL chip ID. A polynomial corrects the gravity, e.g. <code>1*sg+0.003</code>.</td></tr>
-          <tr><td><b>Pressure sensor</b></td><td>Baseline volt (at zero pressure) and PSI factor, for a 72 PSI sensor.</td></tr>
+          <tr><td><b>Pressure sensor</b></td><td>Baseline volt (at zero pressure) and PSI factor, for a 72 PSI sensor. The page lists the latest Volt readings and their average under the factor, to help you set the baseline. Calibrate against a manometer: PSI factor = manometer PSI &divide; (Volt &minus; baseline volt).</td></tr>
           <tr><td><b>Pins</b></td><td>The pin of each sensor and its GND and 3V3 pins. The page refuses two sensors on one pin.</td></tr>
           <tr><td><b>TempControl</b></td><td>Heating and cooling separately: no, Shelly or Tasmota, the plug's IP address, and the hysteresis.</td></tr>
           <tr><td><b>Network name</b></td><td>The host name, so the page opens at <code>name.local</code>.</td></tr>
+          <tr><td><b>Saving</b></td><td>Settings apply as soon as you press Save. Only a changed pin, the network name or the activity sensor type (gyro or sound) restarts the logger, and on the AtomS3 a changed display rotation.</td></tr>
           <tr><td><b>Web page login</b></td><td>Username and password. Leave the password empty to keep it.</td></tr>
         </table></div>
       </details>
@@ -596,7 +599,7 @@
     <details>
       <summary>How do I build the pressure sensor?</summary>
       <p>The pressure sensor is optional. It measures the pressure in the fermenter, for example when you ferment under pressure, and the logger sends it to Brewfather as PSI.</p>
-      <p><b>Pressure sensor</b> (choose one). Enter the two values under <i>Pressure sensor</i> on the settings page (<i>Baseline volt</i> and <i>PSI factor</i>).</p>
+      <p><b>Pressure sensor</b> (choose one). Enter the two values under <i>Pressure sensor</i> on the settings page (<i>Baseline volt</i> and <i>PSI factor</i>). The factors below are for 5 V. On 3V3 (ESP32-S3 DevKitC-1) the factor for the 72 PSI sensor is about <b>16.7</b>, since the signal is about 1.5 times smaller. Use them as a starting point and calibrate against a manometer: with no pressure, enter the settled reading as the baseline, then apply a pressure you can read on the manometer and set <b>PSI factor = manometer PSI &divide; (Volt &minus; baseline volt)</b>.</p>
       <div style="overflow-x:auto"><table>
         <thead><tr><th>Sensor</th><th>Baseline volt</th><th>PSI factor</th></tr></thead>
         <tbody>
@@ -611,7 +614,7 @@
       </ul>
       <p><b>Also needed</b>, for either build: a Duotight T-junction and a Duotight CO2 regulator (6.5 mm or 8 mm, to match your tubing), and Teflon tape.</p>
       <p>The assembly is straightforward. Tighten everything securely, and use Teflon tape on the threads to help seal them. On the AtomS3 the pressure sensor goes on pin G2 by default, for example through a Grove connector.</p>
-      <p class="note"><b>Note:</b> the pressure sensor needs a <b>5 V</b> power supply to measure correctly. Do not power it from 3.3 V. It should not be used with higher than 45 PSI. See the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">wiki page</a> for a picture.</p>
+      <p class="note"><b>Note:</b> the pressure sensor works best on <b>5 V</b>. If it does not work on 5 V, power it from 3.3 V and set the factor for 3.3 V. On 5 V it should not be used with higher than 45 PSI. See the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">wiki page</a> for a picture.</p>
     </details>
 
     <details>
@@ -649,7 +652,7 @@
       <div style="overflow-x:auto"><table>
         <thead><tr><th>Logger</th><th>GND</th><th>Data</th><th>VCC</th></tr></thead>
         <tbody>
-          <tr><td>ESP32-S3 DevKitC-1</td><td>G39</td><td>G40</td><td>G41</td></tr>
+          <tr><td>ESP32-S3 DevKitC-1</td><td>GND pin</td><td>G14</td><td>3V3 pin</td></tr>
           <tr><td>AtomS3 / AtomS3 Lite</td><td>G5</td><td>G7</td><td>G6 (3V3)</td></tr>
         </tbody>
       </table></div>
