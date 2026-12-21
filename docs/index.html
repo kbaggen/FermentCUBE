@@ -407,7 +407,7 @@
       <div class="card">
         <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
         <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD). The same firmware runs the optional <a href="sound.html">sound version</a> on the S3 Lite.</p>
-        <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
+        <esp-web-install-button manifest="manifest-atoms3.json" data-goatcounter-click="install-atoms3" data-goatcounter-title="Install button: atoms3"></esp-web-install-button>
         <p class="ver">Version 1.1 &middot; built 21 Dec 2026, 20:51</p>
         <details>
           <summary>Default pins: AtomS3 / AtomS3 Lite</summary>
@@ -418,7 +418,7 @@
       <div class="card">
         <h3>ESP32-S3 DevKitC-1 <span class="tag y">recommended</span></h3>
         <p>ESP32-S3 development board with an RGB LED. Vibration version with an MPU6050 gyro; the sound sensor works too.</p>
-        <esp-web-install-button manifest="manifest-s3devkit.json"></esp-web-install-button>
+        <esp-web-install-button manifest="manifest-s3devkit.json" data-goatcounter-click="install-s3devkit" data-goatcounter-title="Install button: s3devkit"></esp-web-install-button>
         <p class="ver">Version 1.1 &middot; built 21 Dec 2026, 16:05</p>
         <details>
           <summary>Pinout and wiring: ESP32-S3 DevKitC-1</summary>
@@ -440,7 +440,7 @@
       <div class="card">
         <h3>ESP32 DevKit V1 <span class="tag">older</span></h3>
         <p>Classic ESP32. The pressure reading is less stable on this chip.</p>
-        <esp-web-install-button manifest="manifest-devkit.json"></esp-web-install-button>
+        <esp-web-install-button manifest="manifest-devkit.json" data-goatcounter-click="install-devkit" data-goatcounter-title="Install button: devkit"></esp-web-install-button>
         <p class="ver">Version 1.0 &middot; built 12 Dec 2026, 19:19</p>
         <details>
           <summary>Pinout and wiring: ESP32 DevKit V1</summary>
@@ -452,7 +452,7 @@
       <div class="card">
         <h3>Wemos D1 Mini <span class="tag">older</span></h3>
         <p>ESP8266. Vibration only, no hydrometer support.</p>
-        <esp-web-install-button manifest="manifest-d1mini.json"></esp-web-install-button>
+        <esp-web-install-button manifest="manifest-d1mini.json" data-goatcounter-click="install-d1mini" data-goatcounter-title="Install button: d1mini"></esp-web-install-button>
         <p class="ver">Version 1.0</p>
         <details>
           <summary>Wiring: Wemos D1 Mini</summary>
@@ -711,5 +711,7 @@
   function closeVib(e){if(e&&e.target.tagName==='VIDEO')return;document.getElementById('vib-box').hidden=true;document.getElementById('vib-big').pause();document.body.style.overflow='';}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('vib-box').hidden)closeVib(null);});
 </script>
+<script data-goatcounter="https://kbaggen.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
