@@ -305,7 +305,7 @@
         <ul>
           <li>An <b>M5Stack ATOM S3R LCD</b>, or an <b>ESP32-S3 DevKitC-1</b> with an MPU6050 gyro</li>
           <li>Optional: a <b>DS18B20</b> temperature probe, the <b>shield version</b>: the waterproof probe with a small adapter board that already has the 4.7 kΩ pull-up resistor and screw terminals, so there is nothing to solder</li>
-          <li>Optional: a <b>pressure sensor</b> (0.5–4.5 V, for example 55 PSI)</li>
+          <li>Optional: a <b>pressure sensor</b> (0.5–4.5 V, for example 72 PSI)</li>
           <li>Optional: a <a href="#boxes">3D-printable box</a></li>
           <li>Optional, for temperature control: a <b>Shelly</b> or <b>Tasmota</b> WiFi smart plug</li>
         </ul>
@@ -336,7 +336,7 @@
     <details>
       <summary>Wiring notes</summary>
       <ul>
-        <li><b>Pressure sensor:</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 35 PSI with a 55 PSI sensor.</li>
+        <li><b>Pressure sensor:</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 45 PSI with a 72 PSI sensor.</li>
         <li><b>Temperature probe:</b> use the shield version, which has the 4.7 kΩ resistor between data and 3V3 on its adapter board. With a bare probe, add that resistor yourself. The extra GND and 3V3 pins power the probe from the pins next to its data pin.</li>
         <li><b>Sound sensor:</b> the pins for the optional sound version are on <a href="sound.html">the sound version page</a>.</li>
       </ul>
@@ -542,7 +542,7 @@
           <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor (<a href="sound.html">sound version</a>), 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
           <tr><td><b>Brewfather</b></td><td>The Custom Stream link, and your credentials (user ID and API key with <code>batches.read</code>) for the set temperature.</td></tr>
           <tr><td><b>eHydrometer</b></td><td>0 = logger alone. TILT colour (1–8), RAPT Pill MAC address (or 100), or iSPINDEL chip ID. A polynomial corrects the gravity, e.g. <code>1*sg+0.003</code>.</td></tr>
-          <tr><td><b>Pressure sensor</b></td><td>Baseline volt (at zero pressure) and PSI factor, for a 55 PSI sensor.</td></tr>
+          <tr><td><b>Pressure sensor</b></td><td>Baseline volt (at zero pressure) and PSI factor, for a 72 PSI sensor.</td></tr>
           <tr><td><b>Pins</b></td><td>The pin of each sensor and its GND and 3V3 pins. The page refuses two sensors on one pin.</td></tr>
           <tr><td><b>TempControl</b></td><td>Heating and cooling separately: no, Shelly or Tasmota, the plug's IP address, and the hysteresis.</td></tr>
           <tr><td><b>Network name</b></td><td>The host name, so the page opens at <code>name.local</code>.</td></tr>
@@ -611,7 +611,7 @@
       </ul>
       <p><b>Also needed</b>, for either build: a Duotight T-junction and a Duotight CO2 regulator (6.5 mm or 8 mm, to match your tubing), and Teflon tape.</p>
       <p>The assembly is straightforward. Tighten everything securely, and use Teflon tape on the threads to help seal them. On the AtomS3 the pressure sensor goes on pin G2 by default, for example through a Grove connector.</p>
-      <p class="note"><b>Note:</b> the pressure sensor needs a <b>5 V</b> power supply to measure correctly. Do not power it from 3.3 V. It should not be used with higher than 35 PSI. See the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">wiki page</a> for a picture.</p>
+      <p class="note"><b>Note:</b> the pressure sensor needs a <b>5 V</b> power supply to measure correctly. Do not power it from 3.3 V. It should not be used with higher than 45 PSI. See the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">wiki page</a> for a picture.</p>
     </details>
 
     <details>

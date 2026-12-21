@@ -42,7 +42,7 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 - Or an **M5Stack ATOM S3 Lite** (for sound version)
 - Optional: A **sound sensor** for bubbles per minute (LM393 type module)
 - Optional: A **DS18B20** temperature probe (shield kit), with a 4.7 kΩ resistor between data and 3V3
-- Optional: a **pressure sensor** (0.5–4.5 V, for example 55 PSI)
+- Optional: a **pressure sensor** (0.5–4.5 V, for example 72 PSI)
 - Optional: one of the two 3D-printable boxes
 - Optional, for temperature control: a **Shelly** or **Tasmota** WiFi smart plug
 
@@ -116,7 +116,7 @@ Change the values and press **Save and restart** at the bottom. The logger resta
 | **General Settings** | **Activity sensor:** the gyro sensitivity (use 2-5, lower counts more bubbles, higher fewer), or 1000 for the sound sensor, or 0 for off. **Time to run, min:** how long each bubble count runs before sending. **Sound filter, microseconds:** ignores very short sound spikes, use 50-250. **Temperature unit** and **bubble colour** (yellow, red, green or blue). The AtomS3 also has **display rotation**. |
 | **Brewfather** | The Custom Stream link where bubbles and temperature are sent. Your user ID and an API key with the `batches.read` scope, used to read the set temperature. |
 | **eHydrometer repeating** | **0** is the logger alone (own probe, bubbles, pressure). Set the Tilt colour (1 to 8), the RAPT Pill MAC address (or 100 if you have one), or the iSPINDEL chip ID to forward gravity and temperature too. A **polynomial** corrects the gravity, for example `1*sg+0.003` adds 3 points. Some iSPINDEL needs `1000*sg+0.003` depending on decimal or not when creating polynomial. |
-| **Pressure sensor** | **Baseline volt** (the voltage at zero pressure) and **PSI factor**. PSI sensor should be a 55 PSI sensor. se homepage.|
+| **Pressure sensor** | **Baseline volt** (the voltage at zero pressure) and **PSI factor**. PSI sensor should be a 72 PSI sensor. se homepage.|
 | **Pins** | Which pin each sensor uses, and which pins supply GND and 3V3. Each can be "Not used". The page refuses two sensors on one pin. |
 | **TempControl by WiFi SmartPlug** | For heating and cooling separately: no, Shelly or Tasmota, and the plug's IP address. **Hysteresis** is the margin around the set temperature. |
 | **License** | Your license key. Currently free to use, so leave it alone.|
@@ -150,7 +150,7 @@ Wire the sensors as shown below. All pins can be changed on the settings page (*
 
 **Wiring notes**
 
-- Pressure sensor: it needs 5 V and intend to be used with the port only. The signal going into the ATOM must stay at or below 3.3 V. and hence should not exceed 35 PSI for a 55 PSI sensor.
+- Pressure sensor: it needs 5 V and intend to be used with the port only. The signal going into the ATOM must stay at or below 3.3 V. and hence should not exceed 45 PSI for a 72 PSI sensor.
 - Sound sensor: Use the small potentiometer on the module to set the sensitivity. Turn it up until the LED blinks on a real bubble and somehow follows your bubbling rate, and no further. If ghost bubbles is seen try remove with sound filter in settings.
 - Temperature probe: a 4.7 kΩ resistor between data and 3V3. The extra GND and 3V3 pins give the probe its power from pins next to its data pin.
 
