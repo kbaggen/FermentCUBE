@@ -1,6 +1,6 @@
 {
   "name": "FermentCUBE for ESP32-S3 DevKit",
-  "version": "1.0 (built 19 Dec 2026, 16:00)",
+  "version": "1.0 (built 21 Dec 2026, 12:58)",
   "new_install_prompt_erase": true,
   "builds": [
     {
