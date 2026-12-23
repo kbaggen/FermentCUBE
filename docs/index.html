@@ -328,9 +328,9 @@
       <tr><td>Bubbles by</td><td>Built-in IMU (vibration)</td><td>MPU6050 gyro (vibration)</td></tr>
       <tr><td>MPU6050 gyro</td><td>Not needed</td><td>SDA <b>G18</b>, SCL <b>G17</b>, GND <b>G16</b>, VCC <b>G15</b></td></tr>
       <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G1</b> (straight to the pin, no divider)</td></tr>
-      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G14</b> (4.7 k&Omega; to 3V3)</td></tr>
-      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td>The board's <b>GND</b> pin (for temp)</td></tr>
-      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td>The board's <b>3V3</b> pin (for temp)</td></tr>
+      <tr><td>Temp probe data</td><td><b>G1</b></td><td><b>G14</b> (4.7 k&Omega; to 3V3)</td></tr>
+      <tr><td>Extra GND pin</td><td>The board's <b>GND</b> pin (for temp)</td><td>The board's <b>GND</b> pin (for temp)</td></tr>
+      <tr><td>Extra 3V3 pin</td><td>The board's <b>3V3</b> pin (for temp)</td><td>The board's <b>3V3</b> pin (for temp)</td></tr>
       <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td></tr>
     </table></div>
     <details>
@@ -653,7 +653,7 @@
         <thead><tr><th>Logger</th><th>GND</th><th>Data</th><th>VCC</th></tr></thead>
         <tbody>
           <tr><td>ESP32-S3 DevKitC-1</td><td>GND pin</td><td>G14</td><td>3V3 pin</td></tr>
-          <tr><td>AtomS3</td><td>G5</td><td>G7</td><td>G6 (3V3)</td></tr>
+          <tr><td>AtomS3</td><td>GND pin</td><td>G1</td><td>3V3 pin</td></tr>
         </tbody>
       </table></div>
       <p>Probe wires: black to GND, yellow to data, red to VCC. Probe wire colours can differ, so check the ones on yours.</p>
