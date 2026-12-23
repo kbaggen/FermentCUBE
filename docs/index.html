@@ -303,7 +303,7 @@
         <h3>Parts list</h3>
         <p>Everything below you buy yourself.</p>
         <ul>
-          <li>An <b>M5Stack ATOM S3R LCD</b>, or an <b>ESP32-S3 DevKitC-1</b> with an MPU6050 gyro</li>
+          <li>An <b>M5Stack ATOM S3R LCD</b> (or, as another option, an <b>ESP32-S3 DevKitC-1</b> with an MPU6050 gyro)</li>
           <li>Optional: a <b>DS18B20</b> temperature probe, the <b>shield version</b>: the waterproof probe with a small adapter board that already has the 4.7 kΩ pull-up resistor and screw terminals, so there is nothing to solder</li>
           <li>Optional: a <b>pressure sensor</b> (0.5–4.5 V, for example 72 PSI)</li>
           <li>Optional: a <a href="#boxes">3D-printable box</a></li>
@@ -313,7 +313,7 @@
         <div class="tablewrap"><table>
           <tr><th>Board</th><th>Chip</th><th>Built-in IMU</th><th>Bubbles by</th></tr>
           <tr><td>M5Stack ATOM S3R LCD</td><td>ESP32-S3</td><td>yes</td><td>vibration</td></tr>
-          <tr><td>ESP32-S3 DevKitC-1</td><td>ESP32-S3</td><td>none (add an MPU6050)</td><td>vibration</td></tr>
+          <tr><td>ESP32-S3 DevKitC-1 (other, not recommended)</td><td>ESP32-S3</td><td>none (add an MPU6050)</td><td>vibration</td></tr>
           <tr><td>M5Stack Sticks (S3 based)</td><td>ESP32-S3</td><td>yes</td><td>expected to work, needs its own pin mapping</td></tr>
         </table></div>
         <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini and ESP32 DevKit V1) can still be installed from the <a href="#install">Install</a> section, but are legacy and not supported in the longer run.</p>
@@ -349,7 +349,7 @@
   <div class="wrap">
     <div class="kicker">3D-printed boxes</div>
     <h2>Print a box for your logger</h2>
-    <p class="sub">Two vibration boxes: one for the ATOM S3R LCD, and one for the ESP32-S3 DevKitC-1. Each is a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides. The sound box for the optional sound version has <a href="sound.html">its own page</a>. No printer? A local print service or a maker space can print the STL files for you.</p>
+    <p class="sub">The vibration box for the ATOM S3R LCD: a tower that holds the board, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides. Boxes for the ESP32-S3 DevKitC-1, the sound version and the versions with a detachable arm are on the <a href="boxes.html">box page</a>. No printer? A local print service or a maker space can print the STL files for you.</p>
     <div class="grid g2">
       <div class="card">
         <div class="swap shot" style="margin-bottom:14px">
@@ -367,22 +367,9 @@
         </div>
       </div>
       <div class="card">
-        <img class="shot" src="img/box-s3devkit.png" alt="The FermentCUBE vibration box for the ESP32-S3 DevKitC-1: a tall tower with an arm to the airlock cap and the raised logo" loading="lazy" style="margin-bottom:14px">
-        <h3>Vibration box <span class="tag y">ESP32-S3 DevKitC-1</span></h3>
-        <p>Made for the 28 × 64 mm ESP32-S3 DevKitC-1 boards with two USB-C ports. The board stands upright in a 32 × 26 mm tower, USB end down, and only the port marked USB is open from below, so the cable can't go into the wrong one. There is room in front of the pins for an MPU6050, the lid holds the top of the board, and the back wall is thinned to 0.5 mm in front of the LEDs, so the blink shows through semi-transparent PETG.</p>
-        <details class="warn">
-          <summary>⚠ Check your board before printing</summary>
-          <p>This box has been printed and tested on a 28 × 64 mm ESP32-S3 DevKitC-1 clone with two USB-C ports. Boards differ in size, USB-C port positions, LEDs and where the pins start, so always measure your own board and compare it with the box. Adjust the settings at the top of the OpenSCAD file if needed (board size, which USB port is open, lid parts). Print the <i>fit test</i> first: the bottom 22 mm, to check the board and the USB cable. Use it at your own risk.</p>
-        </details>
-        <div class="dl">
-          <a class="btn primary" href="stl/fermentcube-s3devkit-vibration-box.stl" download>STL, one piece</a>
-          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-lid.stl" download>Lid</a>
-          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-fit-test.stl" download>Fit test</a>
-          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-body.stl" download>Body</a>
-          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-logo-white.stl" download>Logo white</a>
-          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box-logo-yellow.stl" download>Logo yellow</a>
-          <a class="btn line" href="stl/fermentcube-s3devkit-vibration-box.scad" download>OpenSCAD</a>
-        </div>
+        <h3>More boxes</h3>
+        <p>Boxes for the ESP32-S3 DevKitC-1, the sound version, and the versions with a detachable arm for both chips.</p>
+        <div class="dl"><a class="btn primary" href="boxes.html">All boxes</a></div>
       </div>
     </div>
     <details>
@@ -415,8 +402,12 @@
           <p class="note"><b>Boot mode:</b> if no port shows up, hold the button on the side of the ATOM for 2 seconds, until the LED lights green, then press Connect again.</p>
         </details>
       </div>
+    </div>
+    <h3 style="margin-top:36px">Other and older boards</h3>
+    <p class="sub" style="margin-bottom:14px">These builds work, but are not recommended, and the older ones are not supported in the longer run.</p>
+    <div class="grid g2" style="align-items:start">
       <div class="card">
-        <h3>ESP32-S3 DevKitC-1 <span class="tag y">recommended</span></h3>
+        <h3>ESP32-S3 DevKitC-1 <span class="tag">other</span></h3>
         <p>ESP32-S3 development board with an RGB LED. Vibration version with an MPU6050 gyro; the sound sensor works too.</p>
         <esp-web-install-button manifest="manifest-s3devkit.json" data-goatcounter-click="install-s3devkit" data-goatcounter-title="Install button: s3devkit"></esp-web-install-button>
         <p class="ver">Version 1.1 &middot; built 21 Dec 2026, 16:05</p>
@@ -433,10 +424,6 @@
         <p class="note"><b>Boot mode:</b> if no port shows up, hold the <b>BOOT</b> button, press and release <b>RST</b>, then release <b>BOOT</b>. Then press Connect again.</p>
         </details>
       </div>
-    </div>
-    <h3 style="margin-top:36px">Older boards</h3>
-    <p class="sub" style="margin-bottom:14px">These builds work, but are not supported in the longer run.</p>
-    <div class="grid g2" style="align-items:start">
       <div class="card">
         <h3>ESP32 DevKit V1 <span class="tag">older</span></h3>
         <p>Classic ESP32. The pressure reading is less stable on this chip.</p>
