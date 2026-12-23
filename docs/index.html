@@ -329,8 +329,8 @@
       <tr><td>MPU6050 gyro</td><td>Not needed</td><td>SDA <b>G18</b>, SCL <b>G17</b>, GND <b>G16</b>, VCC <b>G15</b></td></tr>
       <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G1</b> (straight to the pin, no divider)</td></tr>
       <tr><td>Temp probe data</td><td><b>G1</b></td><td><b>G14</b> (4.7 k&Omega; to 3V3)</td></tr>
-      <tr><td>Extra GND pin</td><td>The board's <b>GND</b> pin (for temp)</td><td>The board's <b>GND</b> pin (for temp)</td></tr>
-      <tr><td>Extra 3V3 pin</td><td>The board's <b>3V3</b> pin (for temp)</td><td>The board's <b>3V3</b> pin (for temp)</td></tr>
+      <tr><td>Probe GND (for temp)</td><td>The port's <b>GND</b> pin</td><td>The board's <b>GND</b> pin</td></tr>
+      <tr><td>Probe power, VCC (for temp)</td><td>The port's <b>5V</b> pin</td><td>The board's <b>3V3</b> pin</td></tr>
       <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td></tr>
     </table></div>
     <details>
@@ -338,7 +338,7 @@
       <ul>
         <li><b>Pressure sensor (ATOM S3):</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 45 PSI with a 72 PSI sensor.</li>
         <li><b>Pressure sensor (ESP32-S3 DevKitC-1):</b> use the <b>3V3</b> pin and a G (GND) pin, not the 5V pin, because on some boards the 5V pin is not connected to USB. On 3V3 the signal stays below about 3 V, so G1 takes it straight, with no divider and no PSI limit. Use factor <b>16.7</b> for the 72 PSI sensor, then calibrate against a manometer. The newest firmware uses G1; if your Pins page shows G10, set the pressure sensor to G1 there.</li>
-        <li><b>Temperature probe:</b> use the shield version, which has the 4.7 kΩ resistor between data and 3V3 on its adapter board. With a bare probe, add that resistor yourself. The extra GND and 3V3 pins power the probe from the pins next to its data pin.</li>
+        <li><b>Temperature probe:</b> use the shield version, which has the 4.7 kΩ resistor between data and 3V3 on its adapter board. With a bare probe, add that resistor yourself. The probe gets its power from the board's own pins: GND and 3V3 on the DevKitC-1, and the port's GND and 5V on the ATOM.</li>
         <li><b>Sound sensor:</b> the pins for the optional sound version are on <a href="sound.html">the sound version page</a>.</li>
       </ul>
     </details>
@@ -640,7 +640,7 @@
         <thead><tr><th>Logger</th><th>GND</th><th>Data</th><th>VCC</th></tr></thead>
         <tbody>
           <tr><td>ESP32-S3 DevKitC-1</td><td>GND pin</td><td>G14</td><td>3V3 pin</td></tr>
-          <tr><td>AtomS3</td><td>GND pin</td><td>G1</td><td>3V3 pin</td></tr>
+          <tr><td>AtomS3</td><td>Port GND</td><td>G1</td><td>Port 5V</td></tr>
         </tbody>
       </table></div>
       <p>Probe wires: black to GND, yellow to data, red to VCC. Probe wire colours can differ, so check the ones on yours.</p>
