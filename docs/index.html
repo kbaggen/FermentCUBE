@@ -292,7 +292,7 @@
       </div>
       <div class="card">
         <h3>Prefer sound? <span class="tag">optional</span></h3>
-        <p>FermentCUBE can also count bubbles by sound, with a small LM393 microphone sensor on an ATOM S3 Lite or an ESP32-S3 DevKitC-1. The same firmware runs both versions.</p>
+        <p>FermentCUBE can also count bubbles by sound, with a small LM393 microphone sensor. The sound version has <a href="sound.html">its own page</a>.</p>
         <p>Parts, pins, settings, tuning tips and the 3D-printed sound box are on their own page.</p>
         <p><a class="btn line" href="sound.html">Sound sensor version</a></p>
       </div>
@@ -317,7 +317,7 @@
           <tr><td>M5Stack Sticks (S3 based)</td><td>ESP32-S3</td><td>yes</td><td>expected to work, needs its own pin mapping</td></tr>
         </table></div>
         <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini and ESP32 DevKit V1) can still be installed from the <a href="#install">Install</a> section, but are legacy and not supported in the longer run.</p>
-        <p class="note" style="margin-top:10px">The optional sound version (ATOM S3 Lite) has <a href="sound.html">its own page</a>.</p>
+        <p class="note" style="margin-top:10px">The optional sound version has <a href="sound.html">its own page</a>.</p>
       </div>
     </div>
 
@@ -405,13 +405,13 @@
     <p class="sub">Plug in the board with a USB data cable, open this page in <b>Chrome or Edge</b> on a computer, and press the button for your board. Nothing to download. The firmware is free for private use, and this page flashes the board you bought.</p>
     <div class="grid g2" style="align-items:start">
       <div class="card">
-        <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
-        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD). The same firmware runs the optional <a href="sound.html">sound version</a> on the S3 Lite.</p>
+        <h3>M5Stack ATOM S3R LCD <span class="tag y">recommended</span></h3>
+        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD).</p>
         <esp-web-install-button manifest="manifest-atoms3.json" data-goatcounter-click="install-atoms3" data-goatcounter-title="Install button: atoms3"></esp-web-install-button>
         <p class="ver">Version 1.1 &middot; built 21 Dec 2026, 20:51</p>
         <details>
-          <summary>Default pins: AtomS3 / AtomS3 Lite</summary>
-          <a href="img/pins-atoms3.png" target="_blank" rel="noopener"><img src="img/pins-atoms3.png" alt="Default pins for the AtomS3 and AtomS3 Lite" loading="lazy"></a>
+          <summary>Default pins: AtomS3</summary>
+          <a href="img/pins-atoms3.png" target="_blank" rel="noopener"><img src="img/pins-atoms3.png" alt="Default pins for the AtomS3" loading="lazy"></a>
           <p class="note"><b>Boot mode:</b> if no port shows up, hold the button on the side of the ATOM for 2 seconds, until the LED lights green, then press Connect again.</p>
         </details>
       </div>
@@ -483,7 +483,7 @@
         <div class="card">
           <h3>You buy and make yourself</h3>
           <ul>
-            <li>The board: an M5Stack ATOM S3R LCD, an ATOM S3 Lite or an ESP32-S3 DevKitC-1</li>
+            <li>The board: an M5Stack ATOM S3R LCD or an ESP32-S3 DevKitC-1</li>
             <li>The sensors: the DS18B20 probe, and a pressure sensor if you want one</li>
             <li>A 3D-printed box, on your own printer or from a print service</li>
             <li>A USB-C cable and a power supply</li>
@@ -653,7 +653,7 @@
         <thead><tr><th>Logger</th><th>GND</th><th>Data</th><th>VCC</th></tr></thead>
         <tbody>
           <tr><td>ESP32-S3 DevKitC-1</td><td>GND pin</td><td>G14</td><td>3V3 pin</td></tr>
-          <tr><td>AtomS3 / AtomS3 Lite</td><td>G5</td><td>G7</td><td>G6 (3V3)</td></tr>
+          <tr><td>AtomS3</td><td>G5</td><td>G7</td><td>G6 (3V3)</td></tr>
         </tbody>
       </table></div>
       <p>Probe wires: black to GND, yellow to data, red to VCC. Probe wire colours can differ, so check the ones on yours.</p>
