@@ -45,7 +45,7 @@ Everything else lives on the homepage:
 * [How it works](https://kbaggen.github.io/FermentCUBE/#how) and [a real batch in Brewfather](https://share.brewfather.app/rhadnVuxhFxjFZ)
 * [Bubble detection by vibration: tips for a good blop](https://github.com/kbaggen/FermentCUBE/wiki/CO2%E2%80%90Blops-pr-min.-(BPM)-detection-by-vibration) (wiki)
 * [Pins and wiring](https://kbaggen.github.io/FermentCUBE/#hardware), for the ATOM S3R and the ESP32-S3 DevKitC-1
-* [3D-printable boxes](https://kbaggen.github.io/FermentCUBE/#boxes): the vibration box for the ATOM S3R, and a new (untested) vibration box for the ESP32-S3 DevKitC-1, with STL and OpenSCAD files
+* [3D-printable boxes](https://kbaggen.github.io/FermentCUBE/#boxes): the box for the ATOM S3R with slide-on vibration and sound heads, and on the [box page](https://kbaggen.github.io/FermentCUBE/boxes.html) the earlier ATOM S3R box and the boxes for the ESP32-S3 DevKitC-1 (also with slide-on heads), with STL and OpenSCAD files
 * [The sound sensor version](https://kbaggen.github.io/FermentCUBE/sound.html): parts, pins, settings, tuning tips and the sound box
 * [The web interface and all settings](https://kbaggen.github.io/FermentCUBE/#gui)
 * [Supported smart plugs](https://kbaggen.github.io/FermentCUBE/#plugs)
@@ -55,7 +55,7 @@ Everything else lives on the homepage:
 
 * `docs/` – the homepage (GitHub Pages) and the web installer (`manifest-*.json`, `firmware/`)
 * `docs/sound.html` – the sound sensor version page
-* `docs/stl/` – the 3D-printable boxes (STL and OpenSCAD)
+* `docs/stl/` – the 3D-printable boxes (STL and OpenSCAD); `stl/` has a copy of the main ones
 
 ## Support
 
