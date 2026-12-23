@@ -187,16 +187,17 @@
     <h2>Wiring the sound sensor</h2>
     <p class="sub" style="margin-bottom:14px">All pins can be changed on the settings page under <i>Pins</i>.</p>
     <div class="tablewrap"><table>
-      <tr><th>Function</th><th>ATOM S3 Lite</th><th>ESP32-S3 DevKitC-1</th></tr>
-      <tr><td>Sound sensor OUT</td><td><b>G39</b></td><td><b>G4</b></td></tr>
-      <tr><td>Sound sensor GND (Extra GND pin 2)</td><td><b>G38</b></td><td><b>G5</b></td></tr>
-      <tr><td>Sound sensor 3V3 (Extra 3V3 pin 2)</td><td>3V3 pin</td><td><b>G6</b></td></tr>
-      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G1</b> (straight to the pin, no divider)</td></tr>
-      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G14</b> (4.7 k&Omega; to 3V3)</td></tr>
-      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td>The board's <b>GND</b> pin (for temp)</td></tr>
-      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td>The board's <b>3V3</b> pin (for temp)</td></tr>
-      <tr><td>Bubble indicator</td><td>RGB LED</td><td>RGB LED</td></tr>
+      <tr><th>Function</th><th>ATOM S3 Lite, newest box (port)</th><th>ATOM S3 Lite, older box</th><th>ESP32-S3 DevKitC-1</th></tr>
+      <tr><td>Sound sensor OUT</td><td><b>G1</b> or <b>G2</b> (on the port)</td><td><b>G39</b></td><td><b>G4</b></td></tr>
+      <tr><td>Sound sensor GND</td><td>The port's <b>GND</b> pin</td><td><b>G38</b> (Extra GND pin 2)</td><td><b>G5</b> (Extra GND pin 2)</td></tr>
+      <tr><td>Sound sensor VCC</td><td>The port's <b>5V</b> pin</td><td>3V3 pin</td><td><b>G6</b> (Extra 3V3 pin 2)</td></tr>
+      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G2</b></td><td><b>G1</b> (straight to the pin, no divider)</td></tr>
+      <tr><td>Temp probe data</td><td><b>G1</b></td><td><b>G7</b></td><td><b>G14</b> (4.7 k&Omega; to 3V3)</td></tr>
+      <tr><td>Temp probe GND</td><td>The port's <b>GND</b> pin</td><td><b>G5</b></td><td>The board's <b>GND</b> pin</td></tr>
+      <tr><td>Temp probe VCC</td><td>The port's <b>5V</b> pin</td><td><b>G6</b> (3V3)</td><td>The board's <b>3V3</b> pin</td></tr>
+      <tr><td>Bubble indicator</td><td>RGB LED</td><td>RGB LED</td><td>RGB LED</td></tr>
     </table></div>
+    <p class="note" style="margin-top:12px">On the newest box the sound sensor, the temperature probe and the pressure sensor all use the port, which has only G1 and G2. Put the sound sensor on the pin you do not need for the probe or the pressure sensor, and set it under <i>Pins</i> on the settings page. The firmware starts the Lite with the older layout (sound on G39, its GND on G38).</p>
   </div>
 </section>
 
