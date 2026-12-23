@@ -93,6 +93,9 @@
   .phone img { width: 100%; }
   .phone-cap { text-align: center; color: var(--muted); font-size: .88rem; margin-top: 10px; }
 
+  .grid.boards { grid-template-columns: 1.8fr 1fr; align-items: start; }
+  .boards .card video#vib-small { height: auto; aspect-ratio: 16 / 9; }
+  .boards .card:nth-child(2) p { font-size: .92rem; }
   .boards .card video { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; border-radius: 6px; background: #1a1a1a; }
   .boards .card img { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; }
   .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: middle; }
@@ -118,6 +121,7 @@
 
   @media (max-width: 860px) {
     .hero .wrap, .split, .g2 { grid-template-columns: 1fr; }
+    .grid.boards { grid-template-columns: 1fr; }
     .g3 { grid-template-columns: 1fr 1fr; }
     .bar nav a:not(.gh) { display: none; }
   }
