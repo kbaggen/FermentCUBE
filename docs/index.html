@@ -254,25 +254,6 @@
       </div>
     </div>
   </div>
-  <div class="wrap split" style="margin-top:56px">
-    <div>
-      <div class="kicker">Use case 3: with a RAPT Pill and pressure</div>
-      <h2>Fermenting under pressure</h2>
-      <p>The full setup: bubbles per minute (green), the wort temperature (blue), the gravity from the RAPT Pill (red) and the pressure in the fermenter (orange), all in one Brewfather chart. Here an Irish extra stout is fermented at 20 °C under pressure, which builds up to about 12 PSI as the yeast gets going. You can see the bubbles fade as the fermentation slows, and the pressure fall again when the beer is cold crashed. The pressure sensor is built from a few parts, see the FAQ below.</p>
-      <p><a class="btn primary" href="https://share.brewfather.app/T51Gc4pnsLzTpU">See the live batch in Brewfather</a></p>
-    </div>
-    <div>
-      <button type="button" class="zoomable" onclick="openTL('3')" aria-label="Enlarge the batch 123 timelapse">
-        <video class="shot" style="background:#000;display:block;width:100%;height:auto" src="img/batch123-brewfather-timelapse.mp4" poster="img/batch123-brewfather-timelapse.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-        <span class="zoomhint">⤢ Click to enlarge</span>
-      </button>
-      <p class="note" style="margin-top:8px">Graph from Brewfather, logged with FermentCUBE.</p>
-      <div id="tl-box3" class="lightbox" onclick="closeTL(event,'3')" role="dialog" aria-modal="true" aria-label="Batch 123 timelapse" hidden>
-        <button type="button" class="lb-close" onclick="closeTL(null,'3')" aria-label="Close">×</button>
-        <video id="tl-big3" src="img/batch123-brewfather-timelapse.mp4" poster="img/batch123-brewfather-timelapse.jpg" muted loop playsinline controls preload="none"></video>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section id="hardware" class="alt">
@@ -697,7 +678,7 @@
 <script>
   function openTL(n){var b=document.getElementById('tl-box'+n),v=document.getElementById('tl-big'+n);b.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;v.play().catch(function(){});b.querySelector('.lb-close').focus();}
   function closeTL(e,n){if(e&&e.target.tagName==='VIDEO')return;var b=document.getElementById('tl-box'+n);b.hidden=true;document.getElementById('tl-big'+n).pause();document.body.style.overflow='';}
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){['','2','3'].forEach(function(n){if(!document.getElementById('tl-box'+n).hidden)closeTL(null,n);});}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){['','2'].forEach(function(n){if(!document.getElementById('tl-box'+n).hidden)closeTL(null,n);});}});
   // vibration video: enlarge by at most 100 % (2x the size shown in the card), never larger than the screen
   function openVib(){var s=document.getElementById('vib-small'),b=document.getElementById('vib-box'),v=document.getElementById('vib-big');
     var r=s.getBoundingClientRect(),ar=(s.videoWidth&&s.videoHeight)?s.videoWidth/s.videoHeight:854/480;
