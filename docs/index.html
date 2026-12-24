@@ -538,7 +538,7 @@
             <b>Additional delay time:</b> extra pause after every counted bubble, on top of the logger's own. It stops one bubble from being counted twice while it rings. 0–500 ms, default 0. Raise it a little if one bubble is counted more than once, lower it if fast bubbles are missed.
             <b>Re-arm level:</b> after a bubble, the signal must fall below this share of the limit before the next bubble counts, which stops one ringing bubble from being counted several times. 60–95 %, default 60, 0 = off.
             <b>Sound filter:</b> sound sensor only, ignores short spikes, 50–250 µs.
-            <b>Outlier filter:</b> on replaces a sudden jump in bubbles per minute with the previous value, off sends every value. <b>Outlier hold:</b> how many minutes a jump is held back before it is believed, so that a disturbance such as a washing machine spinning does not reach Brewfather. 1–15, default 5.
+            <b>Outlier filter:</b> on replaces a sudden jump in bubbles per minute with the previous value, off sends every value.
             Settings that do not apply are dimmed: the sound filter unless the sensor is 1000, and the vibration settings for the sound sensor.</td></tr>
           <tr><td><b>Brewfather</b></td><td>The Custom Stream link, and your credentials (user ID and API key with <code>batches.read</code>) for the set temperature.</td></tr>
           <tr><td><b>eHydrometer</b></td><td>0 = logger alone. TILT colour (1–8), RAPT Pill MAC address (or 100), or iSPINDEL chip ID. A polynomial corrects the gravity, e.g. <code>1*sg+0.003</code>.</td></tr>
