@@ -364,9 +364,11 @@ box_d      = in_d + 2*box_wall;   // 16.8 mm outside depth
 box_z0     = 8 - box_h;   // bottom of the box (top at z = 8)
 // display window in the back wall
 win_w      = 17;     // mm, width of the window (the 0.85" screen is about 15.5 mm; the ATOM face is 24 mm, so it can't fall out)
-win_h      = 17;     // mm, height of the window
-win_r      = 2;      // mm, rounded corners
-win_dz     = 1;      // mm, move the window up (+) or down (-) from the middle of the ATOM face (1 mm up)
+win_h      = 18;     // mm, height of the window (was 17: 1 mm more at the bottom)
+win_r      = 0;      // mm, rounding of the corners (0 = square corners)
+win_dz     = 0.5;    // mm, move the window up (+) or down (-) from the middle of the ATOM face (top edge as before, 1 mm more at the bottom)
+win_round  = 1.6;    // mm, how far the angled top and bottom edges of the window reach up / down on the outside, so the screen is easier to see
+win_land   = 1.0;    // mm, straight part of the wall left at the inside of the window edge (was 0.25: too thin and sharp to print)
 // USB-C opening in the floor
 usb_w      = 13;     // mm, width (a USB-C plug body is about 12.4 mm); the ATOM rests on the floor on both sides of it
 
@@ -377,10 +379,12 @@ face_yc    = -5 + (12.9 + 0.2 + 2*1.85)/2;   // logo: centre of the side wall (t
 
 
 // ---------------- logo: badge with the airlock icon + "FermentCUBE", without the "iot hub for Brewfather" pill ----------------
+logo_text_h = 1.9;   // the letters of "FermentCUBE" are made this much taller (not longer), so they are easier to read
+module logo_text() { translate([0, 50]) scale([1, logo_text_h]) translate([0, -65]) logo2d_white(); }
 module logo_sel(part) {   // replaces the one in the base file
-  if (part == "white") logo2d_white();
+  if (part == "white") logo_text();
   else if (part == "yellow") logo2d_badge();
-  else { logo2d_white(); logo2d_badge(); }
+  else { logo_text(); logo2d_badge(); }
 }
 
 // ---------------- rail and socket ----------------
@@ -412,6 +416,11 @@ module atom_edge_box() {
     translate([-in_w/2, -5 + box_wall, box_z0 + box_wall]) cube([in_w, in_d, box_h]);                    // inside, open top
     translate([0, -5 + box_d - box_wall/2, win_zc]) rotate([90, 0, 0])                                 // display window in the back wall
       linear_extrude(box_wall + 2, center = true) offset(r = win_r) square([win_w - 2*win_r, win_h - 2*win_r], center = true);
+    if (win_round > 0) for (sz = [1, -1]) {                                                            // angled top and bottom edges of the window (steep, about 28 degrees from vertical, so the top one prints without support)
+      yo = -5 + box_d;  ze = win_zc + sz * win_h/2;
+      translate([-win_w/2, 0, 0]) rotate([90, 0, 90]) linear_extrude(win_w)
+        polygon([[yo + 0.01, ze - sz * 0.01], [yo - (box_wall - win_land), ze - sz * 0.01], [yo + 0.01, ze + sz * (win_round + 0.01)]]);
+    }
     translate([-usb_w/2, -5 + box_wall, box_z0 - 1]) cube([usb_w, in_d, box_wall + 2]);                  // USB-C opening in the floor
     if (logo_on && logo_engraved) for (sd = [1, -1]) logo_placed(0.01, "all", sd);
   }
